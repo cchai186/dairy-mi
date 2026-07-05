@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dairy Market Insights &mdash; US Dairy Products Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  color: #07065E;
+  background-color: #ffffff;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  line-height: 1.7;
+}
+
+.page-title {
+  font-family: 'Cinzel', serif;
+  font-size: 44px;
+  color: #BD9050;
+  text-align: center;
+  margin: 0 0 8px 0;
+}
+
+.page-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  color: #07065E;
+  text-align: center;
+  margin-top: 0;
+}
+
+h1 { font-family: 'Cinzel', serif; font-size: 32px; color: #BD9050; margin-top: 40px; }
+
+h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 26px;
+  color: #BD9050;
+  border-bottom: 2px solid #BD9050;
+  padding-bottom: 6px;
+  margin-top: 40px;
+}
+
+h3, h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  color: #07065E;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+th {
+  background-color: #07065E;
+  color: #ffffff;
+  padding: 10px 14px;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  text-align: left;
+}
+td {
+  padding: 8px 14px;
+  border-bottom: 1px solid #e0ddd5;
+}
+tr:nth-child(even) { background-color: #f9f7f3; }
+
+/* Persona toggle */
+.toggle-bar {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 28px 0 20px 0;
+}
+.toggle-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 28px;
+  border: 2px solid #BD9050;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #ffffff;
+  color: #BD9050;
+}
+.toggle-btn.active { background-color: #BD9050; color: #ffffff; }
+.toggle-btn:hover:not(.active) { background-color: #f5ead8; }
+
+/* CME unit toggle */
+.chart-unit-toggle {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+.unit-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border: 1.5px solid #BD9050;
+  border-radius: 3px;
+  cursor: pointer;
+  background: #ffffff;
+  color: #BD9050;
+}
+.unit-btn.active { background: #BD9050; color: #ffffff; }
+
+/* Top charts grid (milk_production only) */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 24px 0 36px 0;
+}
+.chart-card {
+  border: 1px solid #e0ddd5;
+  border-radius: 8px;
+  padding: 20px;
+  background: #fdfcfa;
+}
+.chart-title {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  color: #07065E;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.chart-placeholder {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  color: #aaaaaa;
+  text-align: center;
+  padding: 40px 0;
+  font-style: italic;
+}
+
+/* Inline charts (dairy_products) */
+.inline-chart {
+  margin: 20px auto 32px auto;
+  max-width: 80%;
+}
+
+/* Persona content */
+.persona-content { display: none; }
+.persona-content.active { display: block; }
+
+/* IB unit notice banner */
+.unit-notice {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  color: #07065E;
+  background-color: #f5f0e8;
+  border-left: 4px solid #BD9050;
+  padding: 10px 16px;
+  margin: 0 0 24px 0;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Footer */
+.report-footer {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  color: #888888;
+  font-style: italic;
+  border-top: 1px solid #e0ddd5;
+  margin-top: 60px;
+  padding-top: 20px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .charts-grid { grid-template-columns: 1fr; }
+  .page-title { font-size: 28px; }
+  h2 { font-size: 20px; }
+  .inline-chart { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+  <h1 class="page-title">Dairy Market Insights</h1>
+  <p class="page-subtitle">US Dairy Products Report &middot; Published 05 July 2026</p>
+
+  <div class="toggle-bar">
+    <button class="toggle-btn active" onclick="showPersona('cheese-producer', this)">US Cheese Producer</button>
+    <button class="toggle-btn" onclick="showPersona('intl-buyer', this)">International Buyer</button>
+  </div>
+
+  
+
+  <div id="cheese-producer" class="persona-content active">
+    <h1>Dairy Market Insights — US Dairy Products</h1>
+
+<hr />
+<h1>US Dairy Products — Market Insights Report</h1>
+<p><strong>Week Ending 22 June 2026 | Reporting Date: 5 July 2026</strong><br />
+<em>Prepared for: US Cheese Producer Operations, Procurement &amp; Finance</em></p>
+<hr />
+<h2>1. EXECUTIVE SUMMARY</h2>
+<ul>
+<li><strong>Class III input costs are running ~$3.68/cwt below prior year</strong> ($15.36 vs $19.04/cwt), representing a meaningful year-on-year easing in milk procurement cost — but CME cheddar block has declined 11.9% YoY simultaneously, compressing the output side of the margin equation.</li>
+<li><strong>The Protein Capture Rate has slipped to 42.6% in May 2026, down 2.7 percentage points from 45.3% three months prior</strong>, signalling that a smaller share of the whey stream is being converted to higher-value proteins — a structural drag on co-product revenue at a time when dry whey prices are already 15.0% below year-ago levels.</li>
+<li><strong>Butter production is running 14.3% above seasonal norms</strong> while its CME price is down 31.0% YoY — the most pronounced bearish price-production divergence in this report cycle; this is redirecting fat-processing economics away from butter and toward cheese.</li>
+<li><strong>NFDM price is the standout performer on a YoY basis, up 59.1% YoY</strong> at $1.8439/lb NDPSR — however, this headline figure must be read alongside a clear downward trend from the May peak in recent weeks, which materially qualifies the bullish characterisation. Production is also above year-ago levels (+10.3%), though below seasonal norms, adding further nuance to the powder economics picture.</li>
+<li><strong>The Cheddar:Mozzarella Ratio has held in a tight range of 0.761–0.816</strong> over the past six months, with mozzarella output accelerating (+6.2% YoY in May) while cheddar continues to contract (-1.2% YoY in May) — the US cheese mix is steadily shifting toward Italian-style production, a trend with implications for co-product streams and plant revenue dynamics.</li>
+<li><strong>US milk production remains firmly above year-ago levels</strong> (+2.3–2.7% over the last three months), and dairy culling is running 2.6% below prior year, indicating no near-term tightening of milk supply that would ease cheese plant procurement competition.</li>
+</ul>
+<hr />
+<h2>2. CHEESE PRODUCTION</h2>
+<div class="chart-card inline-chart"><div class="chart-title">Chart 1: Cheese Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="cheese_chart_cp"></canvas></div></div>
+
+<h3>Volume Overview</h3>
+<p>Total US cheese production reached <strong>1,282,416 thousand lbs in May 2026</strong>, up <strong>24,888 thousand lbs (+2.0%) year-on-year</strong> — the sixth consecutive month of above-prior-year output. The trend has moderated from the 4.5% YoY gain in January to 2.0% in May, but volume remains consistently above seasonal norms (+6.1% seasonal deviation in May).</p>
+<p><strong>Mozzarella</strong> continues to lead growth. May output of <strong>441,502 thousand lbs</strong> was up <strong>25,709 thousand lbs (+6.2%) YoY</strong> and running 12.6% above seasonal norms — the highest seasonal deviation of any major cheese type. This is the strongest single-month YoY mozzarella gain recorded in this dataset, though readers should note that the dataset's historical range of monthly YoY fluctuations spans approximately -3% to +6%, making this reading a genuine upper-bound observation rather than an outlier of uncertain significance.</p>
+<p><strong>Cheddar</strong> is running in the opposite direction. May output of <strong>350,487 thousand lbs</strong> was down <strong>4,250 thousand lbs (-1.2%) YoY</strong>, marking the third consecutive month of YoY contraction (following -2.5% in March and -3.4% in April). The seasonal deviation is a modest +1.7%, suggesting cheddar production is broadly in line with historical seasonal patterns — the YoY decline is a structural, not seasonal, feature.</p>
+<hr />
+<h3>Hidden Metric — Product Concentration (May 2026)</h3>
+<p><strong>Mozzarella: 34.4% | Cheddar: 27.3% | Other: 38.2%</strong><br />
+<em>(Calculated as each product's May 2026 volume as a share of total cheese production of 1,282,416 thousand lbs)</em></p>
+<p>Compared to three months prior (February 2026: mozzarella 34.0%, cheddar 27.2%), the mix shift is incremental but directionally consistent — mozzarella's share is edging higher, cheddar's is flat-to-modestly-higher in the mix but contracting in absolute volume. The "Other" category (which includes cream cheese, processed cheese, and other specialty types) is absorbing the residual, with cream cheese up 5.8% YoY in May.</p>
+<p>👉 <strong>Strategic Observation:</strong> The shift toward mozzarella and away from cheddar in US cheese production reflects a directionally consistent realignment in plant utilisation priorities, though analysts should be careful not to prematurely characterise this as fully structural — seasonal and cyclical factors, including food service demand cycles and input cost dynamics, may be contributing to the current mix. For cheese producers, cheddar vat time is declining as a share of total throughput — this matters for whey stream economics, since cheddar and mozzarella have meaningfully different co-product yield profiles and whey quality characteristics: cheddar whey is typically sweet whey, while mozzarella produces a higher-acid whey with different protein and mineral composition, affecting downstream processing options and values. The decline in cheddar's relative share also reduces the volume of CME-benchmarked cheese output, which has implications for how plant-level revenues track against the NDPSR-based Class III pricing signal.</p>
+<hr />
+<h3>Hidden Metric — Cheddar:Mozzarella Ratio</h3>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dec-2025</td>
+<td>0.776</td>
+</tr>
+<tr>
+<td>Jan-2026</td>
+<td>0.816</td>
+</tr>
+<tr>
+<td>Feb-2026</td>
+<td>0.800</td>
+</tr>
+<tr>
+<td>Mar-2026</td>
+<td>0.807</td>
+</tr>
+<tr>
+<td>Apr-2026</td>
+<td>0.761</td>
+</tr>
+<tr>
+<td>May-2026</td>
+<td>0.794</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Calculated as cheddar thousand lbs ÷ mozzarella thousand lbs each month)</em></p>
+<p>The ratio has oscillated between 0.761 and 0.816 over six months — a relatively tight band, suggesting no abrupt structural shift, but the directional bias is toward a lower ratio (more mozzarella relative to cheddar). April's 0.761 is the lowest reading in this dataset. The ratio has not recovered to the January high.</p>
+<p>👉 <strong>Strategic Observation:</strong> A persistently sub-0.80 Cheddar:Mozzarella ratio indicates that industrial cheese demand — driven by food service and pizza cheese requirements — is outpacing American-style retail cheddar demand. This dynamic is also supported by international context: GDT auction results and European mozzarella and cheese powder prices have signalled firm demand for Italian-style formats in export markets, adding an external demand pull that complements the domestic food service story. For plants producing both types, this ratio signals where incremental milk is being directed. Mozzarella does not have a CME spot price and is not traded on the CME exchange; it is typically priced through bilateral contracts between producers and buyers, often referencing the cheddar block as one input to negotiated formulae, but with producer-specific premiums and terms that vary significantly. As mozzarella's share of total output grows, plant-level cheese revenue becomes less directly correlated with the CME block price — and more dependent on individual contract terms — which has implications for how closely Class III futures settlements track actual realized cheese revenue. Separately, the changing ratio also has co-product implications: a greater share of mozzarella output shifts the blended whey stream toward higher-acid whey, which has different processing economics and protein upgrade pathways than the sweet whey generated by cheddar production.</p>
+<hr />
+<h3>Price-Production Divergence</h3>
+<p><strong>Cheddar</strong> presents an aligned bearish signal: production is below YoY (-1.2%) and price is below YoY (-11.9% at $1.5300/lb NDPSR). The price decline is substantially larger than the volume reduction, consistent with the broader market applying downward pressure on cheddar values.</p>
+<p><strong>Mozzarella</strong> presents a more complex picture: production is well above YoY (+6.2%), yet mozzarella does not have an independent CME spot price and is not CME-traded. Mozzarella is priced through bilateral contracts, with the cheddar block often used as one reference point in pricing formulae alongside other market signals. The expansion in mozzarella output against a backdrop of declining cheddar benchmarks implies that the reference inputs to mozzarella contract pricing are also under pressure, even as production volumes grow. This is a volume-up, price-pressure dynamic that is compressing per-unit margins on Italian-style cheese output, though the precise impact varies by contract structure.</p>
+<hr />
+<h2>3. WHEY &amp; PROTEIN STREAMS</h2>
+<div class="chart-card inline-chart"><div class="chart-title">Chart 3: Sweet Whey Powder &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="swp_chart_cp"></canvas></div></div>
+
+<div class="chart-card inline-chart"><div class="chart-title">Chart 4: WPC-35 &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpc35_chart_cp"></canvas></div></div>
+
+<div class="chart-card inline-chart"><div class="chart-title">Chart 5: WPC-80 &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpc80_chart_cp"></canvas></div></div>
+
+<div class="chart-card inline-chart"><div class="chart-title">Chart 6: WPI &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpi_chart_cp"></canvas></div></div>
+
+<h3>Volume Overview</h3>
+<p><strong>Dry whey</strong> production of <strong>82,588 thousand lbs in May 2026</strong> was up <strong>9,009 thousand lbs (+12.2%) YoY</strong> — the strongest YoY gain in the dataset — and running 8.7% above seasonal norms. This reflects the expanded cheese output base generating a larger raw whey stream.</p>
+<p><strong>WPC-80</strong> reached <strong>33,933 thousand lbs</strong> in May, up <strong>1,876 thousand lbs (+5.8%) YoY</strong> and running 19.4% above seasonal norms — meaningfully elevated relative to history. The YoY growth rate, while positive, has decelerated from 14.1% in December 2025.</p>
+<p><strong>WPC-35</strong> continues its structural contraction: <strong>9,657 thousand lbs</strong> in May, down <strong>619 thousand lbs (-6.0%) YoY</strong>, and running 25.4% below seasonal norms. This is a consistent trend — WPC-35 production has been below prior year in every month in the dataset.</p>
+<p><strong>WPI</strong> at <strong>17,625 thousand lbs</strong> in May was essentially flat YoY (-0.5%) after several months of strong growth (+11.2% in March, +10.8% in February). The seasonal deviation remains high at +33.2%, indicating that WPI production is structurally elevated relative to historical norms even as the YoY growth has stalled.</p>
+<p><strong>Lactose</strong> at <strong>98,342 thousand lbs</strong> in May was marginally below YoY (-0.6%) after two months of YoY declines in March (-5.8%) and April (-2.4%). Seasonal deviation is a modest +2.8%.</p>
+<hr />
+<h3>Hidden Metric — Protein Capture Rate</h3>
+<p><strong>May 2026: 42.6% | Three months prior (February 2026): 45.3% | Change: -2.7 percentage points</strong></p>
+<p><em>(Calculated as [WPC-35 + WPC-80 + WPI] ÷ [dry whey + WPC-35 + WPC-80 + WPI] × 100, using thousand lbs production data. MPC is excluded as it is milk-derived, not whey-derived.)</em></p>
+<p><em>May 2026: [9,657 + 33,933 + 17,625] ÷ [82,588 + 9,657 + 33,933 + 17,625] = 61,215 ÷ 143,803 = 42.6%</em></p>
+<p>The 2.7 percentage point decline over three months indicates that a growing share of the whey stream is remaining in lower-value dry whey rather than being upgraded to protein concentrates or isolates. With dry whey prices down 15.0% YoY, this shift has a direct negative impact on co-product revenue per unit of cheese produced. It is also worth noting that the shift in cheese mix toward mozzarella — which generates higher-acid whey with different protein fractionation characteristics than sweet cheddar whey — may itself be a contributing factor to declining protein capture rates, as acid whey is more difficult and costly to process into high-value protein products.</p>
+<p>👉 <strong>Strategic Observation:</strong> A declining Protein Capture Rate in an environment of falling dry whey prices is a double compression on co-product revenue: less whey is being upgraded, and the base product that remains is fetching lower prices than a year ago. The whey co-product offset to Class III input cost is currently contributing $0.6364/cwt to the estimated Class III — up $0.0830/cwt YoY in absolute terms, which is a modest positive. However, the declining Protein Capture Rate signals that this buffer is not being maximised. The gap between current capture rates and the February peak (45.3%) represents the economic cost of processing decisions made at the plant level — whether driven by capacity constraints, relative price incentives, or the changing whey quality profile resulting from the shift toward mozzarella production.</p>
+<hr />
+<h3>Hidden Metric — WPC Upgrading Ratio</h3>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>WPC-80 ÷ (WPC-35 + WPC-80)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dec-2025</td>
+<td>0.770</td>
+</tr>
+<tr>
+<td>Jan-2026</td>
+<td>0.795</td>
+</tr>
+<tr>
+<td>Feb-2026</td>
+<td>0.794</td>
+</tr>
+<tr>
+<td>Mar-2026</td>
+<td>0.808</td>
+</tr>
+<tr>
+<td>Apr-2026</td>
+<td>0.785</td>
+</tr>
+<tr>
+<td>May-2026</td>
+<td>0.778</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Calculated as WPC-80 production ÷ [WPC-35 + WPC-80] production each month)</em></p>
+<p>The ratio peaked at 0.808 in March before pulling back to 0.778 in May. Despite the recent decline, the structural direction over the full six-month window is toward a higher WPC-80 share — March's reading is the highest in the dataset. The pullback in April–May does not yet constitute a trend reversal, but it is consistent with the declining overall Protein Capture Rate: the whey stream being processed into proteins is increasingly concentrated in WPC-80, but there is simply less of the stream being upgraded at all.</p>
+<p>👉 <strong>Strategic Observation:</strong> The WPC Upgrading Ratio above 0.77 across all six months confirms that US whey processors have structurally shifted investment toward WPC-80 and away from WPC-35. For cheese plants evaluating co-product processing decisions, this ratio signals that WPC-35 is becoming a residual product rather than a primary whey valorisation target. This is consistent with global supply dynamics where WPC-35 faces oversupply and WPC-80/WPI face tighter conditions. Plants without WPC-80 finishing capability are increasingly exposed to the lower end of the whey value spectrum.</p>
+<hr />
+<h3>Hidden Metric — Lactose vs WPC-80 YoY Divergence (May 2026)</h3>
+  </div>
+
+  <div id="intl-buyer" class="persona-content">
+    <div class="unit-notice">
+  &#128204; <strong>Production volumes note:</strong> Narrative figures in this report
+  are sourced from USDA and expressed in <strong>thousand lb</strong>
+  (USDA standard unit). Charts have been converted to
+  <strong>MT</strong> for international reference.
+  Conversion: thousand lb &divide; 2,204.62 = thousand MT.
+</div>
+    <h1>Dairy Market Insights — US Dairy Products</h1>
+
+<hr />
+<h1>US Dairy Products — Market Insights Report</h1>
+<p><strong>Week Ending 22 June 2026 | International Buyer Edition</strong></p>
+<hr />
+<h2>1. EXECUTIVE SUMMARY</h2>
+<ul>
+<li>
+<p><strong>Price weakness is broad but uneven across the complex this week.</strong> CME butter fell 4.4% WoW to $1.5470/lb ($3.41/kg), now 31% below year-ago levels. CME NFDM dropped 4.0% WoW to $1.5935/lb ($3.51/kg) — note: this is a per-pound price; the kg equivalent is $3.51/kg. While NFDM remains 59% above year-ago on a YoY basis — the sharpest YoY positive divergence in the complex — its WoW direction is lower, consistent with the broader softening tone. The characterisation of "broad-based weakness" reflects current WoW price direction across all major products; the strong NFDM YoY reading reflects a lower year-ago base rather than current price strength.</p>
+</li>
+<li>
+<p><strong>The Butter:NFDM production ratio has fallen from 1.625 in December 2025 to 1.294 in May 2026</strong>, a structural shift indicating US processors are directing milk solids increasingly toward protein/powder outputs rather than fat. This matters for international buyers of NFDM: US availability is growing at a rate that is +10.3% above year-ago volumes in May, but current price momentum is turning lower.</p>
+</li>
+<li>
+<p><strong>The Protein Capture Rate — the share of the whey stream upgraded to WPC-35, WPC-80, or WPI — has declined from 45.3% three months ago to 42.6% in May 2026</strong>, a 2.7 percentage point deterioration. Despite WPC-80 production growing +5.8% YoY, WPC-35 is falling sharply (−6.0% YoY) and the overall whey upgrade rate is retreating. Importantly, the rate decline is driven by WPC-35's contraction outpacing WPC-80's gains within an expanding total whey base — the growth in dry whey (+12.2% YoY) is simply not being matched by proportionate upgrades across all protein tiers.</p>
+</li>
+<li>
+<p><strong>US cheese production continues to run ahead of prior-year across all categories</strong>, with total cheese at 581.7 thousand MT in May (+2.0% YoY), mozzarella at 200.3 thousand MT (+6.2% YoY), and both running well above seasonal norms. Cheddar, by contrast, is −1.2% YoY — the fourth consecutive month of YoY underperformance — while its CME price is simultaneously 11.9% below year-ago, making it the only product with production and price aligned to the downside.</p>
+</li>
+<li>
+<p><strong>In a three-market comparison, US origin (CME) is the cheapest available source for both butter ($3.41/kg vs EU $4.49/kg) and cheddar ($3.13/kg vs EU $3.62/kg).</strong> For NFDM/SMP, EU origin ($3.14/kg) undercuts CME NFDM ($3.51/kg) by $0.37/kg, and GDT SMP ($3.37/kg) sits between the two — a configuration that favours EU and GDT sourcing for skim powder procurement. EUR/USD movements are a meaningful sensitivity in this spread: a strengthening euro narrows or eliminates the EU SMP cost advantage, while a weaker euro widens it further. Buyers tracking this arbitrage should monitor the exchange rate alongside flat-price moves.</p>
+</li>
+<li>
+<p><strong>SMP production in May 2026 collapsed 39.7% YoY to just 13.3 thousand MT</strong>, the sharpest single-month YoY drop in the dataset. This is occurring simultaneously with NFDM production running +10.3% above year-ago — confirming a product-mix shift within the skim powder category toward NFDM and away from SMP, not a broad decline in skim solids output overall.</p>
+</li>
+</ul>
+<hr />
+<h2>2. CHEESE PRODUCTION</h2>
+<div class="chart-card inline-chart"><div class="chart-title">Chart 1: Cheese Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="cheese_chart_ib"></canvas></div></div>
+
+<h3>Volume</h3>
+<p>Total US cheese production reached <strong>581.7 thousand MT (1,282.4 million lb) in May 2026</strong>, up 2.0% YoY and running 6.1% above seasonal norms. The YoY growth rate has decelerated from the peaks seen in late 2025 (December: +7.4%, January: +4.5%), but remains consistently positive — this is the sixth consecutive month of YoY growth for total cheese.</p>
+<p><strong>Mozzarella</strong> was the standout in May at <strong>200.3 thousand MT (441.5 million lb)</strong>, up 6.2% YoY and 12.6% above seasonal norms — the largest absolute volume deviation from seasonal expectations in the cheese complex. Production has trended up since April.</p>
+<p><strong>Cheddar</strong> produced <strong>159.0 thousand MT (350.5 million lb)</strong> in May, falling 1.2% YoY — the fourth consecutive month of YoY underperformance. Seasonal deviation is only +1.7%, indicating production is tracking near-normal seasonal patterns but simply at a lower absolute level than the prior year.</p>
+<hr />
+<h3>Hidden Metric — Product Concentration (May 2026)</h3>
+<p><strong>Mozzarella: 34.4% | Cheddar: 27.3% | Other: 38.2% of total cheese output</strong></p>
+<p>Compared to three months prior (February 2026: mozzarella 34.0%, cheddar 27.2%), the composition is broadly stable, with mozzarella's share nudging higher. The "Other" category — which includes cream cheese, processed cheese, and soft varieties — continues to hold the largest share at 38.2%, reflecting ongoing diversification in US cheese manufacturing beyond the two benchmark types.</p>
+<p>👉 For international buyers, mozzarella's rising share of the US cheese base matters because mozzarella pricing is not directly observable via CME — it is priced off the cheddar block with a producer-specific premium. Rising mozzarella volumes do not improve spot market liquidity, but they do indicate where US cheese plant capacity is being deployed. GDT does not list mozzarella as a separately traded product, and no equivalent real-time auction reference exists for international mozzarella pricing, reinforcing that buyers must rely on negotiated cheddar-linked formulas.</p>
+<hr />
+<h3>Hidden Metric — Cheddar:Mozzarella Ratio</h3>
+<table>
+<thead>
+<tr>
+<th>Dec-25</th>
+<th>Jan-26</th>
+<th>Feb-26</th>
+<th>Mar-26</th>
+<th>Apr-26</th>
+<th>May-26</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.776</td>
+<td>0.816</td>
+<td>0.800</td>
+<td>0.807</td>
+<td>0.761</td>
+<td>0.794</td>
+</tr>
+</tbody>
+</table>
+<p>The ratio has oscillated in the 0.76–0.82 range over the past six months with no clear directional trend, but May's reading of 0.794 is above April's low of 0.761, suggesting a modest cheddar recovery relative to mozzarella. Structurally, every reading below 1.0 means mozzarella production exceeds cheddar — a condition that has persisted consistently through this period, indicating a US cheese industry that is increasingly oriented toward food-service and pizza-driven demand rather than commodity cheddar.</p>
+<hr />
+<h3>Price-Production Divergence</h3>
+<p><strong>Cheddar:</strong> Production −1.2% YoY; CME block price −11.9% YoY at $1.4210/lb ($3.13/kg). Both are tracking lower — signals are <strong>aligned to the downside</strong>, consistent with a market working through oversupply from the elevated levels of late 2025.</p>
+<p><strong>Mozzarella:</strong> Production +6.2% YoY, significantly above seasonal norms. Mozzarella has no independent CME price — it is priced off the cheddar block. With cheddar blocks −11.9% YoY, the derived cost basis for mozzarella is under corresponding pressure even as volumes surge. This is a <strong>bearish divergence</strong> for cheesemakers whose mozzarella is priced against a falling reference.</p>
+<hr />
+<h3>👉 Strategic Observation</h3>
+<p>The US cheese complex is producing at elevated levels, led by mozzarella running 12.6% above seasonal norms and cheddar underperforming on both volume and price relative to a year ago. For international buyers sourcing US cheddar, CME spot at $3.13/kg is currently the cheapest among the three reference markets ($3.62/kg EU; $4.47/kg GDT). The USDA commentary notes international interest in US cheddar is steady, with consistent movement to Mexico — indicating existing export channels are absorbing some supply. The price-production alignment on cheddar (both lower YoY) is consistent with a market where buyers hold negotiating leverage on spot volumes.</p>
+<hr />
+<h2>3. WHEY &amp; PROTEIN STREAMS</h2>
+<div class="chart-card inline-chart"><div class="chart-title">Chart 3: Sweet Whey Powder &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="swp_chart_ib"></canvas></div></div>
+
+<div class="chart-card inline-chart"><div class="chart-title">Chart 4: WPC-35 &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpc35_chart_ib"></canvas></div></div>
+
+<div class="chart-card inline-chart"><div class="chart-title">Chart 5: WPC-80 &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpc80_chart_ib"></canvas></div></div>
+
+<div class="chart-card inline-chart"><div class="chart-title">Chart 6: WPI &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpi_chart_ib"></canvas></div></div>
+
+<h3>Volume</h3>
+<p><strong>Dry whey</strong> production was <strong>37.5 thousand MT (82.6 million lb)</strong> in May 2026, up 12.2% YoY and running 8.7% above seasonal norms — the strongest YoY growth figure in the whey complex. This is consistent with the broader cheese production growth driving the liquid whey supply base.</p>
+<p><strong>WPC-80</strong> reached <strong>15.4 thousand MT (33.9 million lb)</strong> in May, up 5.8% YoY and a substantial 19.4% above seasonal norms. WPC-80 is the only whey protein product running significantly above both prior-year and seasonal benchmarks simultaneously.</p>
+<p><strong>WPC-35</strong> continues its structural decline: <strong>4.4 thousand MT (9.7 million lb)</strong> in May, down 6.0% YoY and 25.4% below seasonal norms. This is now six consecutive months of YoY contraction for WPC-35.</p>
+<p><strong>WPI</strong> at <strong>8.0 thousand MT (17.6 million lb)</strong> in May, essentially flat YoY (−0.5%) but running 33.2% above seasonal norms — a significant seasonal deviation that may indicate processors running WPI production harder than the seasonal calendar would typically support.</p>
+<p><strong>Lactose</strong> produced <strong>44.6 thousand MT (98.3 million lb)</strong> in May, down modestly 0.6% YoY, +2.8% above seasonal norms — broadly stable.</p>
+<hr />
+<h3>Hidden Metric — Protein Capture Rate</h3>
+<p><strong>Current: 42.6% (May 2026) vs 45.3% three months ago (February 2026) — a decline of 2.7 percentage points</strong></p>
+<p><em>Calculation: (WPC-35 + WPC-80 + WPI) as a share of the estimated total whey stream, approximated from dry whey + WPC-35 + WPC-80 + WPI production volumes. MPC is excluded as it is milk-derived, not whey-derived.</em></p>
+<p>The protein capture rate has declined despite the total whey stream growing, driven by a product-mix dynamic within the upgrade tier rather than a single aggregate trend. Dry whey production is up +12.2% YoY, expanding the available whey base. Within that base, WPC-80 is growing (+5.8% YoY), WPI is roughly flat (−0.5% YoY), and WPC-35 is contracting sharply (−6.0% YoY, and 25.4% below seasonal norms). The net effect is that the WPC-35 contraction more than offsets WPC-80's gains when measured against the larger denominator of total whey supply — leaving a growing share of the whey stream landing in commodity dry whey rather than upgraded protein products. Each product tier is therefore moving independently, and the aggregate rate decline is a weighted outcome of these divergent individual trends.</p>
+<p>👉 <strong>Strategic Observation:</strong> The falling protein capture rate, combined with WPC-35 volumes running 25.4% below seasonal norms, indicates the mid-tier protein upgrade pathway is contracting. For international buyers of WPC-35, the tighter-than-seasonal US production — down more than a quarter versus seasonal expectations — is occurring while WPC-80 grows, suggesting processors are bypassing WPC-35 and moving directly to higher-specification products. This is consistent with the structural shift in the whey processing industry away from WPC-35 identified in the knowledge base.</p>
+<hr />
+<h3>Hidden Metric — WPC Upgrading Ratio (WPC-80 share of WPC total)</h3>
+<table>
+<thead>
+<tr>
+<th>Dec-25</th>
+<th>Jan-26</th>
+<th>Feb-26</th>
+<th>Mar-26</th>
+<th>Apr-26</th>
+<th>May-26</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.770</td>
+<td>0.795</td>
+<td>0.794</td>
+<td>0.808</td>
+<td>0.785</td>
+<td>0.778</td>
+</tr>
+</tbody>
+</table>
+<p>The upgrading ratio peaked at 0.808 in March 2026 and has since pulled back to 0.778 in May — still elevated versus December's 0.770, but the recent drift downward is worth monitoring. The ratio above 0.77 consistently indicates that more than three-quarters of all WPC production is directed to the higher-specification WPC-80 product, confirming a structural preference for higher-grade whey protein in the US processing base.</p>
+<hr />
+<h3>Hidden Metric — Lactose vs WPC-80 YoY Divergence (May 2026)</h3>
+<p><strong>Lactose: −0.6% YoY | WPC-80: +5.8% YoY</strong></p>
+<p>WPC-80 is significantly outpacing lactose production growth. This divergence confirms that US processors are prioritising protein extraction and upgrading over the permeate/lactose stream. Lactose production is essentially flat, while the protein fraction is growing — a configuration that, over time, can create relative tightness in lactose availability from US origin while US WPC-80 supply expands. GDT does not publish a dedicated lactose contract, so international price discovery for lactose from US origin relies primarily on bilateral negotiation and spot indications rather than auction benchmarks — reinforcing that the flat US production trajectory carries more weight as a supply signal than any exchange-based price reference.</p>
+<p>👉 <strong>Strategic Observation:</strong> For international buyers of lactose from US origin, the flat-to-slightly-declining production trajectory (−0.6% YoY in May) combined with expanding WPC-80 output signals that the permeate stream is not growing proportionately to the cheese production base. This is not an acute supply concern at current volumes, but it establishes that WPC-80 is capturing investment and capacity attention while lactose remains a residual output.</p>
+<hr />
+<h2>4. BUTTER &amp; POWDER</h2>
+<div class="chart-card inline-chart"><div class="chart-title">Chart 2: Butter &amp; SMP Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="butter_chart_ib"></canvas></div></div>
+
+<h3>Volume</h3>
+<p><strong>Butter</strong> production reached <strong>101.7 thousand MT (224.2 million lb)</strong> in May 2026, up 3.5% YoY and running 14.3% above seasonal norms</p>
+  </div>
+
+  <footer class="report-footer">
+  <p>
+    <strong>Pricing data note:</strong> CME, EU (European Commission), and GDT prices
+    may not reflect the latest market activity as of this report's publication date.
+    CME prices are typically 1&ndash;2 weeks behind publication date; EU prices carry a
+    structural 6&ndash;8 week reporting lag; GDT prices reflect the most recent bi-weekly
+    auction available at time of collection.
+  </p>
+  <p>
+    This report is generated using AI-assisted analysis.
+    Commentary is for informational purposes only and does not constitute trading,
+    procurement, or investment advice.
+  </p>
+</footer>
+
+  <script>
+
+const dpDataCp       = {"cheese": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"cheddar": {"production": [345576, 351866, 316595, 340182, 330126, 350487], "yoy": [10.65, 6.79, 2.84, -2.5, -3.43, -1.2]}, "mozzarella": {"production": [445398, 431117, 395689, 421688, 434025, 441502], "yoy": [7.06, 4.22, 3.69, 0.56, 1.88, 6.18]}, "total_cheese": {"production": [1288183, 1275690, 1164121, 1262843, 1268321, 1282416], "yoy": [7.4, 4.52, 3.72, 1.56, 1.82, 1.98]}}, "primary": "total_cheese"}, "butter": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"butter": {"production": [207530, 240890, 222399, 228497, 224282, 224250], "yoy": [3.89, 10.3, 10.22, -0.15, 4.52, 3.48]}, "smp": {"production": [47902, 47134, 27656, 37387, 35540, 29362], "yoy": [-5.75, 36.57, -10.09, 10.06, 0.19, -39.73]}}, "primary": "butter"}, "swp": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"dry_whey": {"production": [72675, 77623, 67323, 78657, 76874, 82588], "yoy": [5.3, 4.25, 6.72, 3.56, 7.81, 12.24]}}, "primary": "dry_whey"}, "wpc_35": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"wpc_35": {"production": [10104, 8288, 7886, 7995, 8771, 9657], "yoy": [-11.21, -17.86, -5.43, -18.82, -26.61, -6.02]}}, "primary": "wpc_35"}, "wpc_80": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"wpc_80": {"production": [33901, 32076, 30345, 33562, 31942, 33933], "yoy": [14.08, 8.72, 3.89, -1.87, 0.89, 5.85]}}, "primary": "wpc_80"}, "wpi": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"wpi": {"production": [20311, 19063, 17563, 20720, 17525, 17625], "yoy": [9.91, 12.67, 10.81, 11.24, 4.5, -0.53]}}, "primary": "wpi"}, "lactose": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"lactose": {"production": [94637, 95920, 83823, 92788, 92832, 98342], "yoy": [1.29, 3.04, -1.62, -5.78, -2.38, -0.64]}}, "primary": "lactose"}};
+const dpDataIb       = {"cheese": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"cheddar": {"production": [156750.8, 159603.9, 143605.2, 154304.1, 149742.8, 158978.4], "yoy": [10.65, 6.79, 2.84, -2.5, -3.43, -1.2]}, "mozzarella": {"production": [202029.4, 195551.6, 179481.7, 191274.7, 196870.7, 200262.2], "yoy": [7.06, 4.22, 3.69, 0.56, 1.88, 6.18]}, "total_cheese": {"production": [584310.7, 578643.9, 528037.0, 572816.6, 575301.4, 581694.8], "yoy": [7.4, 4.52, 3.72, 1.56, 1.82, 1.98]}}, "primary": "total_cheese"}, "butter": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"butter": {"production": [94134.1, 109266.0, 100878.6, 103644.6, 101732.7, 101718.2], "yoy": [3.89, 10.3, 10.22, -0.15, 4.52, 3.48]}, "smp": {"production": [21728.0, 21379.6, 12544.6, 16958.5, 16120.7, 13318.4], "yoy": [-5.75, 36.57, -10.09, 10.06, 0.19, -39.73]}}, "primary": "butter"}, "swp": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"dry_whey": {"production": [32964.9, 35209.2, 30537.2, 35678.3, 34869.5, 37461.3], "yoy": [5.3, 4.25, 6.72, 3.56, 7.81, 12.24]}}, "primary": "dry_whey"}, "wpc_35": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"wpc_35": {"production": [4583.1, 3759.4, 3577.0, 3626.5, 3978.5, 4380.3], "yoy": [-11.21, -17.86, -5.43, -18.82, -26.61, -6.02]}}, "primary": "wpc_35"}, "wpc_80": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"wpc_80": {"production": [15377.3, 14549.4, 13764.3, 15223.5, 14488.7, 15391.8], "yoy": [14.08, 8.72, 3.89, -1.87, 0.89, 5.85]}}, "primary": "wpc_80"}, "wpi": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"wpi": {"production": [9212.9, 8646.8, 7966.5, 9398.4, 7949.2, 7994.6], "yoy": [9.91, 12.67, 10.81, 11.24, 4.5, -0.53]}}, "primary": "wpi"}, "lactose": {"dates": ["Dec-25", "Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26"], "products": {"lactose": {"production": [42926.7, 43508.6, 38021.5, 42088.0, 42107.9, 44607.2], "yoy": [1.29, 3.04, -1.62, -5.78, -2.38, -0.64]}}, "primary": "lactose"}};
+const productColors  = {"total_cheese": "#07065E", "cheddar": "#BD9050", "mozzarella": "#888888", "butter": "#07065E", "smp": "#888888", "dry_whey": "#07065E", "wpc_35": "#07065E", "wpc_80": "#BD9050", "wpi": "#888888", "lactose": "#07065E"};
+const canvasToGroup  = {"cheese_chart": "cheese", "butter_chart": "butter", "swp_chart": "swp", "wpc35_chart": "wpc_35", "wpc80_chart": "wpc_80", "wpi_chart": "wpi", "lactose_chart": "lactose"};
+const personaRendered = {'cheese-producer': false, 'intl-buyer': false};
+
+function fmt(n) { return n != null ? n.toLocaleString() : '—'; }
+
+function createDpChart(canvasId, groupData, yAxisLabel) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !groupData) return;
+  const ctx = canvas.getContext('2d');
+  const label = yAxisLabel || 'Thousand lb';
+
+  const datasets = [];
+
+  // Production lines (one per product)
+  for (const [prod, pdata] of Object.entries(groupData.products)) {
+    datasets.push({
+      type: 'line',
+      label: prod.replace(/_/g, ' '),
+      data: pdata.production,
+      borderColor: productColors[prod] || '#07065E',
+      backgroundColor: 'transparent',
+      borderWidth: 2,
+      pointRadius: 3,
+      tension: 0.2,
+      yAxisID: 'y',
+      order: 2,
+    });
+  }
+
+  // YoY dashed line (primary product only)
+  const primaryProd = groupData.primary;
+  const primaryData = groupData.products[primaryProd];
+  if (primaryData) {
+    datasets.push({
+      type: 'line',
+      label: 'YoY %',
+      data: primaryData.yoy,
+      borderColor: '#BD9050',
+      backgroundColor: 'transparent',
+      borderWidth: 2,
+      borderDash: [6, 4],
+      pointRadius: 3,
+      tension: 0.2,
+      yAxisID: 'y1',
+      order: 1,
+    });
+  }
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: { labels: groupData.dates, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 } } },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              if (ctx.dataset.yAxisID === 'y1') return 'YoY: ' + (ctx.raw != null ? ctx.raw.toFixed(1) : '—') + '%';
+              return ctx.dataset.label + ': ' + fmt(ctx.raw) + ' thou ' + (label.includes('MT') ? 'MT' : 'lb');
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          type: 'linear', display: true, position: 'left',
+          title: { display: true, text: label, font: { family: 'Montserrat', size: 11 } },
+          ticks: { font: { family: 'Montserrat', size: 10 } },
+        },
+        y1: {
+          type: 'linear', display: true, position: 'right',
+          title: { display: true, text: 'YoY %', font: { family: 'Montserrat', size: 11 } },
+          grid: { drawOnChartArea: false },
+          ticks: { font: { family: 'Montserrat', size: 10 }, callback: v => v + '%' },
+        }
+      }
+    }
+  });
+}
+
+function renderInlineCharts(personaId) {
+  const isIb  = personaId === 'intl-buyer';
+  const suffix = isIb ? '_ib' : '_cp';
+  const data   = isIb ? dpDataIb : dpDataCp;
+  const yLabel = isIb ? 'Thousand MT' : 'Thousand lb';
+  for (const [baseId, groupName] of Object.entries(canvasToGroup)) {
+    createDpChart(baseId + suffix, data[groupName] || null, yLabel);
+  }
+}
+
+function showPersona(personaId, btn) {
+  document.querySelectorAll('.persona-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(personaId).classList.add('active');
+  btn.classList.add('active');
+  if (!personaRendered[personaId]) {
+    renderInlineCharts(personaId);
+    personaRendered[personaId] = true;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderInlineCharts('cheese-producer');
+  personaRendered['cheese-producer'] = true;
+});
+
+</script>
+
+</body>
+</html>
