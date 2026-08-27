@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dairy Market Insights &mdash; US Dairy Products Report</title>
+  <title>Dairy Market Insights &mdash; Milk Production Report</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -203,7 +203,7 @@ tr:nth-child(even) { background-color: #f9f7f3; }
 <body>
 
   <h1 class="page-title">Dairy Market Insights</h1>
-  <p class="page-subtitle">US Dairy Products Report &middot; Published 09 August 2026</p>
+  <p class="page-subtitle">Milk Production Report &middot; Published 27 August 2026 &middot; Data week ending: 2026-08-17</p>
   <p class="edition-label active" id="edition-cheese-producer">US Cheese Manufacturer Edition</p>
   <p class="edition-label" id="edition-intl-buyer">International Buyer Edition</p>
 
@@ -213,444 +213,185 @@ tr:nth-child(even) { background-color: #f9f7f3; }
   </div>
 
   <div id="cheese-producer" class="persona-content active">
-    <h1>Dairy Market Insights — US Dairy Products</h1>
+    <h1>Dairy Market Insights — Milk Production</h1>
 
 <hr />
-<p><strong>Week ending 2026-08-07</strong></p>
-<hr />
+<p><strong>Week ending 2026-08-21</strong></p>
 <h2>EXECUTIVE SUMMARY</h2>
 <ul>
-<li><strong>Class III input cost relief is significant but output prices are following lower</strong>: the estimated Class III proxy sits at $15.57/cwt, down ~$1.72/cwt (-9.9%) YoY, reducing milk procurement costs — but cheddar block at $1.5501/lb is simultaneously down 12.6% YoY, compressing the revenue side of the margin equation.</li>
-<li><strong>Butter:NFDM Production Ratio has declined from 1.591 in January to 1.263 in June</strong> — a six-month trend toward skim-solid allocation driven by NFDM's +33.6% YoY price strength versus butter's -39.4% YoY collapse, reflecting active processor routing toward protein-side valorization.</li>
-<li><strong>Hidden Metric — Protein Capture Rate</strong> edged lower to 43.3% in June from 44.2% three months prior, masking an internal shift: WPC-80 (+4.7% YoY) and WPI (+8.8% YoY) are growing while WPC-35 collapses 30.7% YoY — the whey stream is upgrading in mix but not expanding in aggregate capture share.</li>
-<li><strong>Hidden Metric — Cheddar:Mozzarella Ratio</strong> rose to 0.833 in June from a trough of 0.761 in April as mozzarella turned -2.4% YoY and cheddar turned +0.9% — a structural reversal with implications for whey stream composition and premium WPC grade availability.</li>
-<li><strong>NFDM inventory is in GENUINE DEMAND PULL</strong> (ending stocks -4.0% YoY, domestic disappearance +9.8% YoY, days-of-supply 9.6% below seasonal average) despite a production surge running 10-14% above year-ago — the demand signal is absorbing supply, though the recent price retreat from $1.97/lb to $1.5152/lb signals that absorption has limits near term.</li>
-<li><strong>Dry whey CME spot at $0.6920/lb (+2.4% WoW, EU +42.0% YoY)</strong> and WPC total-util days-of-supply at 30.1 days vs. a 5-year average of 47.5 days (36.6% below seasonal norms) make the whey protein complex the tightest and most margin-supportive segment in the current cheese plant cost structure.</li>
+<li><strong>US milk production rose 2.2% YoY in July 2026</strong> (20,145 million lb), herd expansion contributing +2.1pp vs yield's +0.1pp — growth is volume-driven, not efficiency-driven.</li>
+<li><strong>Culling-to-replacement ratio of 0.697</strong> confirms structural herd expansion: annualised culling of ~2,510K head runs well below 3,600K replacement heifers, pointing to continued supply growth through mid-2027.</li>
+<li><strong>Dry whey trending up three consecutive weeks</strong> (+1.2% WoW, at 88% of 52-week high); US butter down 17.7% YoY — diverging co-product signals are material to cheese plant margin arithmetic, and the NFDM/butter spread (+39% vs −17.7% YoY) raises the question of whether processors are redirecting milk toward powder valorisation over butter.</li>
+<li><strong>NZ produced 7.9% more milk solids YoY in July</strong>, closing the 2025/26 season at +4.5% above the prior year — amplifying feedstock availability for global powder markets.</li>
+<li><strong>Forward supply outlook (12–18 months):</strong> USDA projects the dairy herd at 9,695K head for 2027 and milk production at 238.1 billion lb — supply pressure is structural.</li>
+<li>NZ 2026/27 season anchor (Aug+Sep) is not yet complete; no season-total forecast available until the October report.</li>
 </ul>
 <hr />
 <h2>PRICE CONTEXT</h2>
-<p><strong>CME Spot Prices (week ending 2026-08-07)</strong></p>
-<table>
-<thead>
-<tr>
-<th>Product</th>
-<th>CME Spot (NDPSR wtd avg)</th>
-<th>WoW</th>
-<th>YoY</th>
-<th>vs. 52w High</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Butter</td>
-<td>$1.5662/lb</td>
-<td>+3.9%</td>
-<td>-39.4%</td>
-<td>62%</td>
-</tr>
-<tr>
-<td>Cheddar Block</td>
-<td>$1.5501/lb</td>
-<td>-0.9%</td>
-<td>-12.6%</td>
-<td>81%</td>
-</tr>
-<tr>
-<td>Cheddar Barrel</td>
-<td>$1.5856/lb</td>
-<td>-1.5%</td>
-<td>-25.4%</td>
-<td>61%</td>
-</tr>
-<tr>
-<td>NFDM</td>
-<td>$1.5152/lb</td>
-<td>+7.0%</td>
-<td>+33.6%</td>
-<td>77%</td>
-</tr>
-<tr>
-<td>Dry Whey</td>
-<td>$0.6566/lb</td>
-<td>+2.4%</td>
-<td>-6.2%</td>
-<td>84%</td>
-</tr>
-</tbody>
-</table>
-<p>Butter's -39.4% YoY decline contrasts with NFDM's +33.6% YoY gain — the most pronounced fat-vs-skim divergence in this dataset. The cheddar barrel's -25.4% YoY drop is notably steeper than the block's -12.6%, consistent with a structural barrel surplus tied to uncolored whey production incentives.</p>
-<p><strong>Three-Way Price Comparison: CME vs. EU vs. International (DMN monthly, July 2026)</strong></p>
-<p>Butter: CME NDPSR $1.5662/lb vs. EU $2.1447/lb vs. West Europe DMN $2.04/lb vs. Oceania DMN $2.51/lb — <strong>US is cheapest by a wide margin.</strong> NFDM/SMP: CME $1.5152/lb vs. EU SMP $1.4686/lb vs. West Europe DMN $1.45/lb vs. Oceania DMN $1.51/lb — <strong>EU and West Europe are cheapest; US sits slightly above.</strong> Cheddar: CME block $1.5501/lb vs. EU $1.7342/lb — <strong>US is cheapest.</strong></p>
-<p>The EUR/USD at 1.1535 (97% of the 52-week $1.14–$1.19 band) translates EU butter at €4.10/kg to $2.1447/lb — a $0.58/lb premium to the US, a historically wide spread already showing up in May 2026 ERS export data (butter export share of utilization rising to 10.2%).</p>
-<p><strong>GDT Reference (WMP):</strong> Most recent GDT auction (2026-12-17) recorded WMP at $3,450/MT ($1.56/lb) vs. EU WMP at €3.40/kg ($1.7779/lb) and West Europe DMN $3,638/MT ($1.65/lb) — GDT WMP at a discount to both European benchmarks, suggesting modest NZ-origin price softness.</p>
-<p><strong>USDA LDP Forward Price Forecasts</strong></p>
-<ul>
-<li><strong>Cheddar</strong>: Q3 2026 forecast $1.55/lb, in line with current NDPSR — no near-term recovery anticipated. Q4 at $1.65/lb, revised down 4.0 cents vs. December 2024.</li>
-<li><strong>Butter</strong>: Q3 2026 forecast $1.67/lb, above current NDPSR of $1.5662/lb — USDA anticipates recovery through the quarter. Q4 at $1.75/lb, revised down 5.0 cents vs. December 2024.</li>
-<li><strong>NFDM</strong>: Q3 2026 forecast $1.61/lb, above current $1.5152/lb — the Q3 average is being pulled up by earlier-quarter observations. Q4 at $1.53/lb, revised down 8.5 cents vs. December 2024.</li>
-<li><strong>Dry Whey</strong>: Q3 2026 forecast $0.65/lb — the one product where current CME spot ($0.6920/lb) is running ahead of the official forecast.</li>
-</ul>
-<p><strong>Specialty &amp; Ingredient Prices (DMN, July 2026)</strong></p>
-<p>WPC 34% at $1.9434/lb (+6.0% MoM) is at a 12-month high, supported by WPC-80 stocks 20.3% below seasonal norms. Lactose at $0.6330/lb (+4.6% MoM) is recovering. BMP at $1.6682/lb is -6.1% MoM and 8% below its 12-month high. Dry Whole Milk 26% at $2.1191/lb is -10.0% MoM, well off its 12-month high of $2.4468/lb.</p>
+<p><strong>CME — Week ending 2026-08-21</strong></p>
+<p>Cheddar blocks (NDPSR weighted average) settled at $1.6243/lb, down 4.7% YoY, at 90% of the 52-week high and on a rising 13-week trend ($1.57 → $1.62/lb). The CME spot average of $1.5620/lb carries a +$0.062/lb NDPSR basis, consistent with Midwest pricing premiums. Butter continued its descent to $1.4537/lb NDPSR — 17.7% below a year ago and at 70% of its 52-week high, eroding fat-side revenue for cheese plants whose whey cream streams feed the butter market. Dry whey at $0.6672/lb NDPSR has risen for three consecutive weeks, at 88% of its 52-week high (+1.2% WoW). NFDM posted a sharp +8.2% WoW CME spot move to $1.7925/lb; the NDPSR lagged at $1.6221/lb — that $0.17/lb gap reflects the structural 2-week transmission lag and requires next week's survey confirmation. NFDM is +39% YoY, the single largest positive price deviation in the dataset.</p>
+<p><strong>The divergence between NFDM (+39% YoY) and butter (−17.7% YoY) creates a meaningful incentive for processors with flexibility to redirect milk toward powder production.</strong> Plants able to route cream into SMP/NFDM rather than butter can partially offset fat-side margin compression — a valorisation shift worth monitoring in upcoming utilisation data.</p>
+<p><strong>EU Prices (week ending 2026-08-17)</strong></p>
+<p>EU butter at €4.04/kg ($2.14/lb) sits 50% above the US CME equivalent. EU SMP reached its 52-week high at €2.91/kg ($1.54/lb), +35.4% YoY, approaching but below US NFDM at $1.62/lb NDPSR. EU dry whey surged +14.4% WoW to €1.67/kg ($0.88/lb) — +64% YoY, a $0.19/lb premium over the US equivalent that will affect global whey flow routing.</p>
+<p><strong>GDT (August 18 auction)</strong></p>
+<p>GDT butter declined to $5,090/MT ($2.31/lb), down from $5,734 in early June, still 59% above the US CME butter price. GDT SMP firmed to $3,502/MT ($1.59/lb), aligning more closely with EU SMP than US NFDM. GDT cheddar fell to $3,744/MT ($1.70/lb), a modest premium to US NDPSR blocks — US cheese remains globally competitive, though the gap is narrowing. EU data carries a structural 6–8 week reporting lag; where EU and CME signals diverge, CME should be treated as the more current reference.</p>
+<p><strong>USDA Price Forecasts</strong></p>
+<p>USDA forecasts the All-Milk price at $19.70/cwt for Q3 2026 and $20.40/cwt for Q4. Class III is forecast at $15.90/cwt (Q3) and $17.00/cwt (Q4); Class IV at $18.30/cwt (Q3) and $17.90/cwt (Q4). For 2027: All-Milk $19.85/cwt, Class III $17.05/cwt, Class IV $17.40/cwt — all revised downward versus the December 2024 forecast. The CP-estimated Class III of $16.28/cwt for the week of August 17 sits $0.38/cwt above USDA's Q3 forecast of $15.90/cwt; these are on different bases and should not be combined into a single spread.</p>
 <hr />
 <h2>CHEESE PRODUCTION</h2>
-<div class="chart-card inline-chart"><div class="chart-title">Chart 1: Cheese Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="cheese_chart_cp"></canvas></div></div>
-
-<p>Total cheese output reached 1,231,236 thousand lb in June 2026, +1.1% YoY — the slowest YoY gain in the Jan-Jun 2026 window, which had run at 1.6-4.5% above prior year, despite milk supply growing at 2.3% YoY.</p>
-<p><strong>Hidden Metric — Cheddar:Mozzarella Ratio:</strong> Rose to 0.833 in June from a trough of 0.761 in April. Mozzarella turned -2.4% YoY in June (from +6.2% in May) while cheddar turned positive for the first time since January (+0.9%). Mozzarella represents 33.0% of total cheese output, cheddar 27.5%. The composition shift matters for whey stream economics: cheddar generates colored whey requiring bleaching, while mozzarella plants typically produce uncolored whey better suited to premium WPC grades — a shift toward cheddar therefore compresses premium whey protein opportunity at the margin.</p>
-<p><strong>Price-Production Divergence:</strong> Cheddar block at $1.5501/lb is 12.6% below prior year while production turned modestly positive — a <strong>BEARISH DIVERGENCE</strong>. Mozzarella carries no independent CME price; it prices off cheddar block, meaning the -12.6% YoY cheddar weakness flows directly into mozzarella contract pricing.</p>
-<p>👉 <strong>Strategic Observation:</strong> The Class III proxy at $15.57/cwt (-$1.72/cwt YoY) provides meaningful input cost relief, but cheese revenue declines are outpacing that relief on a per-pound basis. Processors adjusting output mix toward cheddar — while rationally responding to relative demand signals — risk eroding the uncolored whey premium that has supported co-product margins. The mozzarella pullback may reflect demand-side softness worth monitoring through Q3 foodservice data.</p>
+<p>Cheddar blocks at $1.6243/lb NDPSR are 4.7% below a year ago but recovering from the $1.49–$1.52 range of mid-July across both the 4-week and 13-week windows. The CME cheddar barrel data remains anchored to the March 30 observation ($1.5856/lb NDPSR), preventing a current block-barrel spread calculation — limiting visibility into processing economics and the whey quality signal embedded in the block/barrel mix.</p>
+<p>Cold storage inventory is rising (+5% since August 1, per market commentary), consistent with national production growth numbers. This build is consistent with a demand-weakness pattern: if disappearance is falling — as implied by the YoY weakness observed in ERS data — the inventory accumulation reflects inadequate demand absorption rather than a production-led supply push. That framing also complicates the export competitive picture: GDT cheddar at $1.70/lb is a modest premium to US NDPSR blocks, suggesting US cheese remains globally competitive — but if domestic inventory is building due to demand weakness rather than export displacement, the competitive pricing signal alone will not clear stocks. Export movement needs to accelerate, not just remain price-competitive.</p>
+<p>With Class III estimated at $16.28/cwt and USDA forecasting Q4 at $17.00/cwt, the Q4 recovery will depend on whether cheddar prices sustain above $1.60/lb through September and October NDPSR surveys.</p>
 <hr />
 <h2>WHEY &amp; PROTEIN STREAMS</h2>
-<div class="chart-card inline-chart"><div class="chart-title">Chart 3: Sweet Whey Powder &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="swp_chart_cp"></canvas></div></div>
-
-<div class="chart-card inline-chart"><div class="chart-title">Chart 4: WPC-35 &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpc35_chart_cp"></canvas></div></div>
-
-<div class="chart-card inline-chart"><div class="chart-title">Chart 5: WPC-80 &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpc80_chart_cp"></canvas></div></div>
-
-<div class="chart-card inline-chart"><div class="chart-title">Chart 6: WPI &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpi_chart_cp"></canvas></div></div>
-
-<div class="chart-card inline-chart"><div class="chart-title">Chart 7: Lactose &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="lactose_chart_cp"></canvas></div></div>
-
-<p><strong>Hidden Metric — Protein Capture Rate:</strong> At 43.3% in June (WPC-35 + WPC-80 + WPI as share of total whey stream), down from 44.2% three months prior. The internal shift is significant: WPC-35 collapsed 30.7% YoY to 8,712 thousand lb, while WPC-80 grew 4.7% YoY (33,484 thousand lb) and WPI grew 8.8% YoY (19,564 thousand lb). The high-value categories are growing and partially offsetting the WPC-35 decline, but aggregate capture share is not expanding. WPC-80 and WPI growth represent genuine upgrading success; the capture rate dip reflects WPC-35 demand destruction rather than a failure to upgrade available whey.</p>
-<p><strong>Hidden Metric — WPC Upgrading Ratio (WPC-80 share of WPC total):</strong> Stable at 0.784-0.808 since January, sitting at 0.794 in June. WPC-35 is not being converted upward into WPC-80 — it is simply not being produced, consistent with structural demand having shifted toward higher-concentrate formats. WPC-35 ending stocks are 57.9% below year-ago levels (11,186 thousand lb, May 2026 canonical inventory).</p>
-<p><strong>Lactose vs. WPC-80 Divergence:</strong> Lactose production is -11.5% YoY in June while WPC-80 is +4.7% YoY — processors are directing incremental whey processing investment toward protein upgrading rather than permeate valorization. Lactose inventory at 93,852 thousand lb sits 29.2% below its 5-year seasonal pattern, with export share at 94.5%.</p>
-<p>Dry whey CME spot at $0.6920/lb (+2.4% WoW), EU dry whey at $0.7253/lb (+42.0% YoY). The dry whey co-product offset to Class III improved $0.1171/cwt YoY to $0.6537/cwt — a meaningful margin buffer when combined with lean WPC-80 and WPI stocks.</p>
-<p>👉 <strong>Strategic Observation:</strong> WPC total-util days-of-supply at 30.1 days vs. a 5-year average of 47.5 days (36.6% below seasonal norms) is the most acute inventory deficit across all products in this dataset. WPC-80 stocks at 31,797 thousand lb are 20.3% below seasonal norms; WPI at 16,893 thousand lb is -9.9% MoM at 27.9 days of production. Plants with MF-based WPI capacity and strong WPC-80 yield are positioned to capture the widest co-product margin currently available — the whey protein stream is the primary revenue buffer against falling cheese output prices.</p>
+<p>WPC ending stocks for May 2026 were approximately 20% below a year ago even as domestic use ran 8% higher — structural tightening consistent with the EU dry whey premium ($0.88/lb vs US NDPSR $0.67/lb). WPI demand is outpacing supply, with conventional WPI trading near $14/lb and organic WPI at $14–16+/lb. For cheese plant operators, whey protein tightening is a meaningful co-product revenue support, partially offsetting butter-side weakness.</p>
 <hr />
 <h2>BUTTER &amp; POWDER</h2>
-<div class="chart-card inline-chart"><div class="chart-title">Chart 2: Butter &amp; SMP Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="butter_chart_cp"></canvas></div></div>
+<p>US butter at $1.4537/lb NDPSR is down 17.7% YoY; the persistent US–EU spread ($2.14/lb EU vs $1.45/lb US) suggests import pressure may continue. NFDM at $1.6221/lb NDPSR is +39% YoY, though the CME spot surge to $1.7925/lb this week requires NDPSR confirmation before being treated as a sustained shift. The NFDM/butter divergence is the central valorisation signal in this dataset: processors with the infrastructure flexibility to redirect milk components toward powder rather than butter face a structurally improved marginal return on the protein-solids side.</p>
+<hr />
+<h2>US SUPPLY — NATIONAL</h2>
+<div class="chart-card inline-chart"><h4>US Milk Production — YoY % Change</h4><div style="position:relative;height:400px;width:100%;"><canvas id="chart-prod-cp"></canvas></div></div>
 
-<p>Butter production reached 208,178 thousand lb in June, +8.6% YoY and 23.9% above its 5-year seasonal norm. Yet butter cold storage at 332.13 million lb is 6.6% below year-ago and 9.1% below seasonal norms — a <strong>GENUINE DEMAND PULL</strong> pattern: domestic disappearance (May 2026 ERS: +10.23M lb YoY, +5.6%) is rising faster than production, drawing stocks lower. Days-of-supply at 53.8 days vs. 5-year average of 67.0 days (20% below seasonal average) — a structurally bullish inventory reading.</p>
-<p><strong>Hidden Metric — Butter:NFDM Production Ratio:</strong> Declined from 1.591 in January to 1.263 in June — a consistent six-month trend reflecting active processor routing toward NFDM. With NFDM +33.6% YoY and butter -39.4% YoY, the economic signal to allocate milk components toward skim-solids is unambiguous. This ratio shift is the clearest visible evidence of valorization incentives driving real-time production decisions.</p>
-<p>NFDM at $1.5152/lb is in <strong>GENUINE DEMAND PULL</strong> per ERS May 2026 data: ending stocks -4.0% YoY, domestic disappearance +9.8% YoY, days-of-supply (total-util basis, primary given 53.6% export share) at 37.8 days vs. 5-year average 41.8 days (9.6% below seasonal). Despite the sharp price retreat from the late-May peak near $1.97/lb, the underlying demand signal remains intact. USDA Q3 2026 forecast of $1.61/lb implies recovery from current levels is needed to hit the quarterly average.</p>
-<p>SMP production is -46.8% YoY in June, tracking 48.9% below its 5-year seasonal norm — processors have structurally shifted powder output toward NFDM and away from SMP, reflecting pricing and NDPSR survey coverage differences. BMP is -1.2% YoY in June after several months of double-digit declines.</p>
-<p>👉 <strong>Strategic Observation:</strong> US butter at $1.5662/lb is 27% below the EU equivalent ($2.1447/lb) and well below Oceania DMN levels ($2.51/lb). This arbitrage window is already absorbing incremental US output via export demand. USDA's $1.67/lb Q3 butter forecast is directionally supported by the demand-pull inventory pattern, but the 23.9% above-seasonal production pace creates a ceiling on recovery without sustained export demand expansion. If EU butter continues its six-week recovery trajectory toward €450-500/100kg, the spread narrows and the export pull moderates.</p>
+<p>July 2026 US milk production reached 20,145 million lb, up 2.2% YoY. July has the same calendar length year-over-year, so no days-adjustment is needed. Growth has been stable: May +2.1%, June +3.0%, July +2.2% — not accelerating materially, but not fading.</p>
+<p>Yield contributed only +0.1pp of the +2.2% YoY gain; herd expansion contributed +2.1pp. Current yield of 2,075 lb/cow is +1.8% above the 12-month trend average of 2,039 lb/cow — efficiency runs modestly above its own norm while contributing little to year-over-year growth. Production is also +5.0% above the 5-year seasonal average for July, indicating a structural surplus component.</p>
+<p>USDA projects milk production at 59.1 billion lb in Q3 2026 and 58.7 billion lb in Q4 2026 (full-year 236.6 billion lb) — supply availability for cheese plant procurement remains elevated through year-end.</p>
+<p>👉 Strategic Observation: Herd-dominant growth is highly persistent — replacement inventories exceed culling pace, so the milk surplus is unlikely to self-correct within the next two quarters, suppressing spot milk premiums relative to Class III formula prices.</p>
 <hr />
-<h2>INVENTORY &amp; SUPPLY/DEMAND BALANCE</h2>
-<p><strong>American Cheese:</strong> Cold storage at 822.80 million lb (-1.7% YoY). ERS May 2026 pattern: <strong>SUPPLY-CONSTRAINED DRAW</strong> — ending stocks -2.2% YoY; production fell 13.4M lb YoY (-2.6%) while exports rose only 1.3M lb (+4.8%); production decline dominates at roughly 10x the magnitude of export growth, drawing stocks below prior year. Days-of-supply at 53.9 days vs. 5-year average 55.3 days — modestly below average.</p>
-<p><strong>Other Cheese:</strong> ERS May 2026 pattern: <strong>NO STANDARD PATTERN</strong> — ending stocks +0.7% YoY, within the 1.5% flat-band materiality threshold; production grew 38.3M lb YoY while domestic disappearance grew 18.1M lb, leaving stocks essentially unchanged. Total cheese cold storage: 1,433.07 million lb (-0.8% YoY, -2.0% below seasonal norms).</p>
-<p><strong>Butter:</strong> Cold storage 332.13 million lb (-6.6% YoY, -9.1% seasonal deviation). ERS May 2026: <strong>GENUINE DEMAND PULL</strong> — ending stocks -8.0% YoY, domestic disappearance +10.23M lb (+5.6%) YoY, production +7.54M lb YoY. Days-of-supply 53.8 days vs. 5-year average 67.0 days (20% below seasonal average).</p>
-<p><strong>NFDM:</strong> Cold storage 246.78 million lb (-3.9% YoY, -16.2% seasonal deviation). ERS May 2026: <strong>GENUINE DEMAND PULL</strong> — ending stocks -4.0% YoY, domestic disappearance +9.8% YoY. Days-of-supply (total-util basis) 37.8 days vs. 5-year average 41.8 days (9.6% below seasonal average).</p>
-<p><strong>Dry Whey:</strong> Cold storage 63.00 million lb (+0.9% YoY, -8.9% seasonal deviation). ERS May 2026: <strong>NO STANDARD PATTERN</strong> — ending stocks flat within the 1.5% materiality threshold; total-util days-of-supply 27.5 days vs. 5-year average 28.3 days, broadly in line with seasonal norms.</p>
-<p><strong>WPC (all grades combined):</strong> Ending stocks -19.5% YoY. Pattern: <strong>EXPORT-OFFSET DRAW</strong> — domestic disappearance -5.6% YoY, exports +10.7% YoY; export demand pulling stocks lower despite domestic softness. Days-of-supply (total-util basis) 30.1 days vs. 5-year average 47.5 days — <strong>36.6% below seasonal average</strong>, the sharpest inventory deficit across all products in the dataset.</p>
-<p>WPC-35 inventory: 11,186 thousand lb (-57.9% YoY, -56.8% seasonal deviation). WPC-80: 31,797 thousand lb (-1.1% YoY, -20.3% seasonal deviation).</p>
-<p><strong>Lactose:</strong> 93,852 thousand lb (-4.8% YoY, -29.2% seasonal deviation). ERS May 2026: <strong>NO STANDARD PATTERN</strong> — export share at 94.5% renders domestic disappearance non-informative; stocks, production, and export flows do not map cleanly to any of the six defined labels.</p>
-<p><strong>USDA LDP Balance Sheet:</strong> Milkfat ending stocks projected at 13.90 billion lb for Q3 2026, consistent with current cold storage tightening. Skim-solids ending stocks at 9.20 billion lb for Q3 2026 — comparatively tighter given strong NFDM and WPC export demand.</p>
-<p>👉 <strong>Strategic Observation:</strong> The WPC total-util days-of-supply at 30.1 days vs. 47.5 days average and butter days-of-supply at 53.8 days vs. 67.0 days average are the two most structurally significant inventory signals. Both reflect genuine demand absorption, not supply failure — and both provide directional price support that is currently more visible in the whey complex (where prices are rising) than in butter (where the US-to-global discount has transferred the price benefit to export volumes rather than CME spot recovery).</p>
+<h2>US SUPPLY — CULLING &amp; HERD TRAJECTORY</h2>
+<p>The national dairy culling rate for July 2026 was 2.34% (228K head against a 9,708K herd), below the historical average of 2.62%. The 6-month average of 2.27% confirms sustained below-average culling. Culling velocity is rising — from 6.18K head/day in May to 7.34K head/day in July — but remains insufficient to alter expansion trajectory.</p>
+<p>YTD dairy cow slaughter through July 2026 totals 1,565.8K head, +64.5K head (+4.3%) above the same period in 2025. Annualised culling of ~2,510K head runs against 3,600K replacement heifers on inventory as of July 1.</p>
+<p><strong>Hidden Metric — Culling-to-Replacement Ratio: 0.697</strong> (2,510K annualised culling ÷ 3,600K replacements). A ratio below 1.0 confirms net herd expansion is structurally locked in for the next 12–18 months.</p>
+<p>The dairy share of total cow culling has declined from 60.5% in February to 57.4% in July, as beef cow culling also rises — partially masking the dairy-specific below-average cull signal at the total-market level.</p>
+<p>USDA projects the dairy herd at 9,675K head (Q3 2026), 9,685K (Q4), and 9,695K (full-year 2027). Cull cow prices forecast at $170/cwt (Q3) and $160/cwt (Q4) provide income support where culling occurs, but the beef-on-dairy dynamic also incentivises retaining productive cows longer, moderating culling rates. These forecasts reflect a sustained upward revision to herd size relative to the December 2024 baseline.</p>
+<p>👉 Strategic Observation: With a culling-to-replacement ratio of 0.697, the herd will continue growing into 2027 — sustained milk availability limits near-term Class III upside risk from supply-side tightening.</p>
 <hr />
-<h2>GLOBAL SUPPLY PRESSURE</h2>
-<p><strong>Hidden Metric — Global Supply Pressure Index:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Input</th>
-<th>Direction</th>
-<th>Signal</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>US milk production YoY (Jun 2026)</td>
-<td>+2.3%</td>
-<td>Bearish (supply growing)</td>
-</tr>
-<tr>
-<td>EU butter price YoY</td>
-<td>-29.4%</td>
-<td>Bearish (EU fat supply adequate)</td>
-</tr>
-<tr>
-<td>EU SMP price YoY</td>
-<td>+26.9%</td>
-<td>Bullish (EU protein tightening)</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Assessment: MIXED SIGNALS.</strong> The global picture bifurcates: fat products face supply pressure from multiple origins simultaneously; skim protein products face tighter fundamentals driven by strong international demand. EU SMP approaching its 52-week high (99% of range) is a structurally distinct signal from the fat complex weakness.</p>
-<p>👉 <strong>Strategic Observation:</strong> Butter at -39.4% YoY reduces the butterfat component price and via the FMMO protein formula's negative butterfat coefficient could modestly support protein component price calculations — partially offsetting cheese price weakness in the Class III formula. However, with cheddar block also lower YoY, the net effect remains a weaker Class III environment than 2025, even as dry whey and WPC-80 co-product buffers strengthen.</p>
+<h2>US SUPPLY — STATE LEVEL</h2>
+<p>California remains the largest producing state at 3,479 million lb (17.3% national share) but is losing ground — share declined 0.53 percentage points YoY in July, the largest share loss in the dataset. Washington also contracted (−0.10pp share). The Northeast corridor is flat to marginally declining.</p>
+<p>The fastest share gainers are in the Central and Mountain/Southwest corridor: Kansas (+0.28pp), Texas (+0.16pp), South Dakota (+0.11pp), Minnesota (+0.07pp), and Wisconsin (+0.05pp). Note: state-level data spans biannual reporting gaps; volume figures reflect structural share trends rather than precise single-year comparisons, and share-point changes are the appropriate analytical lens.</p>
+<p><strong>Hidden Metric — Regional Share Shift:</strong> The Midwest has gained +2.0 percentage points of national share since 2019 (now 38.2%); the West has declined 1.5pp (now 30.1%). This directs incremental US milk increasingly toward Midwest-based cheese and whey processing rather than Western NFDM and butter plants — with implications for regional processing capacity utilisation. Midwest plants absorb incrementally more nearby milk at lower implied freight premiums; Western powder and butter plants face a shrinking regional feedstock base.</p>
+<p><strong>Hidden Metric — State Concentration:</strong> The top 5 states represent 56.9% of national production, up from 55.4% in 2019 — geographic concentration is slowly increasing, reinforcing the Midwest's structural processing advantage.</p>
+<p>👉 Strategic Observation: Kansas, Wisconsin, South Dakota, and Texas expansion strengthens the competitive milk environment for Central-region cheese plants while reducing competitive pressure from the West. The shift also reduces the Western whey and powder feedstock base.</p>
 <hr />
-<h2>SUPPLY CONTEXT (BRIEF)</h2>
-<p>US milk production was +2.3% YoY in June 2026, +2.1% in May, +2.7% in April — consistent above-trend growth across Q2. Dairy cow culling reached 208,000 head in June (+10.2% YoY), though this has not yet translated into herd contraction given replacement availability and beef-on-dairy retention economics.</p>
+<h2>NEW ZEALAND PRODUCTION</h2>
+<p>NZ milk solids production for July 2026 reached 30,346K kg, up 7.9% YoY — the final month of the 2025/26 season. The season total stands at 2,030,295K kg MS, versus 1,943,508K kg MS for 2024/25 at the same point: +86,787K kg (+4.5%). The 2025/26 season has closed materially above the prior year.</p>
+<p><strong>Hidden Metric — Seasonal Deviation:</strong> July production ran 14.6% above the 5-year seasonal average, the highest seasonal deviation in the dataset for that month.</p>
+<p><strong>Hidden Metric — Milksolids Quality Ratio:</strong> kg MS per tonne declined through the tail — 106.3 (May), 92.7 (June), 90.6 (July) — reflecting normal late-season compositional dilution.</p>
+<p>A +4.5% season-on-season increase amplifies feedstock availability for Fonterra's powder operations and adds WMP/SMP volumes entering export markets in late calendar 2026. This increases market availability for global powder buyers without independently confirming oversupply — the demand side of those markets will determine whether the additional volume is absorbed or pressures prices downward.</p>
+<p>👉 Strategic Observation: US cheese producers exporting into Asian markets face a better-supplied Southern Hemisphere powder environment. The bearish implication is conditional on demand data not yet fully visible.</p>
+<hr />
+<h2>NZ SUPPLY OUTLOOK</h2>
+<p>The August and September milk solids anchor data required to generate a 2026/27 season-total forecast are not yet both available. No season forecast is produced at this report date. September actuals publish approximately 20 October; the full-season forecast will be available in the October Milk Production report.</p>
 <hr />
 <h2>FX CONTEXT</h2>
-<p>EUR/USD at 1.1535, near the top of its 52-week range (97% of the $1.14–$1.19 band). The current rate makes US-origin cheddar approximately 27% cheaper than EU equivalent on a USD/lb basis — a spread wide enough to support continued US export momentum in cheese and amplify the butter arbitrage window.</p>
+<p>EUR/USD stood at 1.1669 as of 26 August, +0.6% WoW and at 98% of its 52-week high. A strengthening euro narrows the USD-equivalent cost advantage of US-origin dairy for USD-clearing buyers: EU butter at $2.14/lb and EU SMP at $1.54/lb already carry significant premiums to CME equivalents, and further EUR appreciation would widen those differentials, reinforcing the relative attractiveness of US product in price-sensitive markets.</p>
 <hr />
 <h2>OUTLOOK &amp; WATCH ITEMS</h2>
 <ol>
 <li>
-<p><strong>WPC-80 &amp; WPI production trajectory (USDA Dairy Products, monthly):</strong> If WPC-80 remains 20%+ below seasonal inventory norms while output tracks +4-8% YoY, co-product margins for cheese plants remain well-supported. The threshold to watch: seasonal deviation in WPC-80 stocks returning toward zero would signal inventory normalization and reduced pricing upside in the whey protein complex.</p>
+<p><strong>USDA NASS Milk Production (September 2026 release, August data):</strong> Watch whether the July +2.2% YoY pace holds or moderates. USDA projects Q3 2026 production at 59.1 billion lb; if August trends above the implied pace, downward pressure on Class III — currently estimated at $16.28/cwt — would intensify toward the USDA Q3 forecast of $15.90/cwt.</p>
 </li>
 <li>
-<p><strong>EU butter price trajectory (EC weekly, ~2-week lag):</strong> EU butter has recovered for six consecutive weeks (+7.0% over the period to €410/100kg). If recovery extends toward €480/100kg (~$2.50/lb at current EUR/USD), the US-EU arbitrage window narrows, moderating the export pull that is currently preventing US butter inventory from rebuilding and limiting domestic price recovery.</p>
+<p><strong>NDPSR confirmation of NFDM CME spot surge (week ending August 28):</strong> CME spot at $1.7925/lb vs NDPSR at $1.6221/lb — a $0.17/lb gap attributable to the structural 2-week transmission lag. Next week's NDPSR release confirms whether the move reflects genuine trade activity. If confirmed, Class IV would move toward USDA's Q3 forecast of $18.30/cwt.</p>
 </li>
 <li>
-<p><strong>NFDM price recovery vs. USDA Q3 forecast:</strong> Current NDPSR at $1.5152/lb sits $0.0948/lb below the USDA Q3 forecast of $1.61/lb. Sustained failure to recover above $1.55/lb through August would indicate the production surge (+10.3-14.2% YoY) is outpacing export absorption, pressuring Q3 Class IV below forecast. July trade data (available approximately 5 weeks after month-end) will provide the first read on whether the USDA-projected skim-solids export pace of 12.7 billion lb is materializing.</p>
+<p><strong>USDA Cattle Report and NZ August milk solids (both ~20 October):</strong> These together anchor the US herd trajectory and enable the first 2026/27 NZ season-total forecast. USDA projects 9,695K dairy cows for 2027; herd numbers above that level would revise the supply outlook further bearish. NZ August data completes the season anchor required for the October forecast.</p>
 </li>
 </ol>
+<p><strong>USDA Supply Outlook:</strong> US milk production projected at 59.1 billion lb (Q3 2026), 58.7 billion lb (Q4 2026), and 238.1 billion lb for full-year 2027, with the dairy herd expanding to 9,695K head by year-end 2027 — steady structural expansion, with no inflection point visible in the near-term data.</p>
+<hr />
   </div>
 
   <div id="intl-buyer" class="persona-content">
-    <div class="unit-notice">
-  &#128204; <strong>Production volumes note:</strong> Narrative figures in this report
-  are sourced from USDA and expressed in <strong>thousand lb</strong>
-  (USDA standard unit). Charts have been converted to
-  <strong>MT</strong> for international reference.
-  Conversion: thousand lb &divide; 2,204.62 = thousand MT.
-</div>
-    <h1>Dairy Market Insights — US Dairy Products</h1>
+    
+    <h1>Dairy Market Insights — Milk Production</h1>
 
 <hr />
-<p><strong>Week ending 2026-08-07</strong></p>
-<hr />
+<p><strong>Week ending 2026-08-21</strong></p>
 <h2>EXECUTIVE SUMMARY</h2>
 <ul>
-<li>Butter has collapsed 39.4% YoY to $3.45/kg (CME spot) while US butter production ran 23.9% above seasonal norms in June — production is surging yet stocks remain below seasonal, a tension resolved by the GENUINE DEMAND PULL pattern (domestic disappearance +5.6% YoY). USDA's Q3 2026 forecast of $1.67/lb sits 11% above current spot, signalling the market has already moved through the official forecast to the downside.</li>
-<li>The Butter:NFDM Production Ratio has fallen from 1.591 in January to 1.263 in June — processors are systematically routing incremental milk solids toward powder. With butter at $3.45/kg and NFDM at $3.34/kg, the valorization incentive increasingly favours powder, particularly given NFDM's +33.6% YoY price gain versus butter's -39.4% YoY collapse.</li>
-<li>Dry whey is the lone commodity posting a strong YoY EU price gain (+42.0%) and is holding firm on CME (+2.4% WoW to $1.53/kg); WPC-80 stocks fell 7.7% MoM and WPI stocks fell 9.9% MoM — protein capture infrastructure is tightening even as the low-value dry whey base expands.</li>
-<li>The Protein Capture Rate slipped to 43.3% in June from 44.2% three months prior — diluted by faster dry whey base growth (+7.3% YoY) outpacing WPC-80 (+4.7% YoY) and WPI (+8.8% YoY) upgrades. Absolute protein volumes are growing; the share of the stream being upgraded is not.</li>
-<li>NFDM is the strongest positioned US export commodity: +14.2% YoY production, +33.6% YoY price, and US origin at $3.34/kg is competitive with EU SMP ($3.24/kg) and Oceania SMP ($3.32/kg).</li>
-<li>Cheese total stocks are -0.8% YoY; American cheese is in a SUPPLY-CONSTRAINED DRAW driven by a 13.4M lb YoY production decline in May. The Cheddar:Mozzarella ratio recovered to 0.833 in June — supporting export availability from the cheapest cheddar origin at $3.42/kg versus EU at $3.82/kg.</li>
+<li><strong>US milk production +2.2% YoY in July 2026</strong> (9,138 thousand MT): herd growth (+2.1pp) drives nearly all of the gain; yield contributes only +0.1pp — headcount-led expansion, not intensifying per-cow output.</li>
+<li><strong>Culling-to-replacement ratio of 0.697</strong> — replacement pipeline exceeds culling by ~43%, making further herd expansion over the next 12–18 months structurally probable.</li>
+<li><strong>NZ 2025/26 season closed +4.5% above 2024/25</strong> at 2,030,295 thousand kg MS; volume is already in market. No 2026/27 forecast is available yet.</li>
+<li><strong>EU dry whey at its 52-week high</strong> (€167/100kg, +64% YoY); US CME dry whey at $0.6975/lb — a $0.41/kg origin gap, the widest in the dataset.</li>
+<li><strong>CME NFDM spiked +8.2% WoW</strong> to $1.7925/lb, a partial recovery within a broader softening trend (4-week avg $1.59/lb; 13-week avg $1.80/lb); EU SMP simultaneously reached its 52-week high — cross-market alignment worth monitoring for duration.</li>
+<li><strong>USDA projects the 2026 all-milk price at $20.00/cwt</strong> and full-year production at 236.6 billion lb, sustaining supply pressure on Class III categories through year-end.</li>
 </ul>
 <hr />
 <h2>PRICE CONTEXT</h2>
-<p><strong>CME Spot Prices (week ending 2026-08-07)</strong></p>
-<p>Cheddar block: $1.5460/lb ($3.42/kg), down 12.6% YoY, at 81% of the 52-week high. Butter: $1.5030/lb ($3.45/kg CME spot; $3.56/kg NDPSR), down 39.4% YoY, at 62% of its 52-week high. NFDM: $1.5675/lb ($3.34/kg), up 33.6% YoY, with a +7.0% gain this week alone. Dry whey: $0.6920/lb ($1.53/kg), down 6.2% YoY but trending upward.</p>
-<p><strong>Three-Market Price Comparison (USD/kg)</strong></p>
-<table>
-<thead>
-<tr>
-<th>Product</th>
-<th>CME (US)</th>
-<th>EC (EU)</th>
-<th>Oceania</th>
-<th>W. Europe</th>
-<th>Cheapest Origin</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>NFDM / SMP</td>
-<td>$3.34</td>
-<td>$3.24</td>
-<td>$3.32</td>
-<td>$3.19</td>
-<td>W. Europe</td>
-</tr>
-<tr>
-<td>Butter</td>
-<td>$3.45</td>
-<td>$4.73</td>
-<td>$5.53</td>
-<td>$4.50</td>
-<td>CME (US)</td>
-</tr>
-<tr>
-<td>Cheddar</td>
-<td>$3.42</td>
-<td>$3.82</td>
-<td>N/A</td>
-<td>N/A</td>
-<td>CME (US)</td>
-</tr>
-<tr>
-<td>Whey Powder</td>
-<td>$1.53</td>
-<td>$1.60</td>
-<td>N/A</td>
-<td>$1.91</td>
-<td>CME (US)</td>
-</tr>
-<tr>
-<td>WMP</td>
-<td>N/A</td>
-<td>$3.92</td>
-<td>$3.48</td>
-<td>$3.64</td>
-<td>Oceania</td>
-</tr>
-</tbody>
-</table>
-<p><em>EC data as of 2026-07-27. DMN international prices are July 2026 monthly averages. GDT WMP (Dec 2026 event): $3,450/MT — directional reference only.</em></p>
-<p>For SMP/NFDM, West Europe is marginally cheapest at $3.19/kg versus US at $3.34/kg — a $0.15/kg spread that may close quickly given EU SMP at 99% of its 52-week high and trending up. For butter, US origin retains a $1.05/kg advantage over Western Europe and $2.08/kg over Oceania. For cheddar, US is $0.40/kg below EU.</p>
-<p><strong>USDA LDP Forward Price Context</strong></p>
-<p>USDA Q3 2026 cheddar forecast of $1.55/lb is essentially in line with current spot; Q4 2026 at $1.65/lb implies seasonal recovery. Butter Q3 forecast of $1.67/lb is 11% above current CME spot of $1.50/lb — the market has overshot the forecast to the downside. NFDM Q3 forecast of $1.61/lb is marginally above current spot of $1.57/lb, consistent with recent price strength narrowing the gap from below. Dry whey Q3 forecast of $0.65/lb is below current CME spot of $0.69/lb — the market is running ahead of USDA expectations.</p>
-<p><strong>Specialty &amp; Ingredient Prices (DMN, July 2026)</strong></p>
-<p>WPC 34%: $1.9434/lb ($4.28/kg), up 6.0% MoM and at its 12-month high — the upgrade economics from WPC 34% to WPC 80% (organic reference $13–14+/lb) sustain strong processor incentive for higher-concentration output. BMP: $1.6682/lb ($3.68/kg), down 6.1% MoM, softening alongside broader fat markets. Lactose: $0.6330/lb ($1.40/kg), up 4.6% MoM, tracking with dry whey directionally.</p>
-<p><strong>FX Impact</strong></p>
-<p>EUR/USD at 1.1535, at 97% of the 52-week high. EC SMP at €2.81/kg converts to $3.24/kg at current rates. A +0.05 EUR/USD move adds $0.14/kg to EC-sourced NFDM, potentially eliminating the European price advantage. For butter, the $1.28/kg US-EU spread is large enough that ±$0.20/kg FX sensitivity does not change the origin ranking.</p>
+<p><strong>CME (USD/kg):</strong> Butter $3.20 | Cheddar $3.45 | NFDM $3.95 | Dry Whey $1.54</p>
+<p><strong>EU (USD/kg):</strong> Butter $4.71 | Cheddar $3.90 | SMP $3.40 | Dry Whey $1.95</p>
+<p><strong>Cheapest origin:</strong> CME leads on butter ($3.20 vs $4.71), cheddar ($3.45 vs $3.90), and dry whey ($1.54 vs $1.95). EU SMP at $3.40/kg is modestly cheaper than US NFDM at $3.95/kg — the only category where EU offers lower landed cost.</p>
+<p>CME NFDM's +8.2% WoW move to $1.7925/lb is the week's most notable price event, but with the 4-week average at $1.59/lb and the 13-week average at $1.80/lb, this print reflects a partial recovery within a broader softening trend rather than a fresh breakout. EU SMP reached its 52-week high at €291/100kg; GDT SMP printed $3,502/MT on August 18, continuing an upward reversal from June lows. All three origin benchmarks pointing higher simultaneously is a cross-market alignment worth monitoring for duration.</p>
+<p>Butter diverges sharply: CME at $3.20/kg is 32% below EU at $4.71/kg, a ~$1.51/kg spread at EUR/USD 1.1669. GDT butter declined to $5,090/MT (from $5,734/MT in early June), consistent with the CME trend. GDT cheddar at $3,744/MT ($3.39/kg) aligns closely with CME at $3.45/kg; EU cheddar at $3.90/kg carries a meaningful premium. EU dry whey at $1.95/kg versus CME at $1.54/kg is the largest cross-market spread in the dataset.</p>
+<p><em>EC data is approximately one week stale relative to CME. Given the significant WoW moves in CME NFDM and US whey, EC figures may understate the current European price level.</em></p>
+<p><strong>USDA Price Forecasts:</strong> All-Milk $19.70/cwt (Q3) and $20.40/cwt (Q4), yielding a 2026 annual of $20.00/cwt (revised down $0.70/cwt vs. the December 2024 forecast — a long-interval comparison, not a routine revision). Class III: $15.90/cwt (Q3), $17.00/cwt (Q4). Class IV: $18.30/cwt (Q3), $17.90/cwt (Q4). The Q3 Class III–IV spread of $2.40/cwt in Class IV's favour reflects current butter/powder strength relative to cheese.</p>
 <hr />
 <h2>CHEESE PRODUCTION</h2>
-<div class="chart-card inline-chart"><div class="chart-title">Chart 1: Cheese Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="cheese_chart_ib"></canvas></div></div>
-
-<p>Total cheese production in June reached 558.5 thousand MT (1,231.2M lb), up 1.1% YoY — a deceleration from May's +2.0%. Mozzarella fell 2.4% YoY to 184.0 thousand MT (405.7M lb), reversing May's +6.2% and running 4.5% above seasonal norms. Cheddar recovered to +0.9% YoY at 153.3 thousand MT (338.1M lb) after three consecutive months of YoY declines, tracking 2.6% above seasonal norms.</p>
-<p><strong>Hidden Metric — Cheddar:Mozzarella Ratio</strong></p>
-<p>Recovered to 0.833 in June from a low of 0.761 in April. A rising ratio reflects cheddar production catching up relative to mozzarella — a structural indicator of processor routing decisions and, for international buyers, of export availability. Cheddar is the exportable commodity; mozzarella does not trade on CME and commands no independent spot price advantage. The ratio's recovery, combined with cheddar's return to positive YoY territory, is a modest stabilising signal for export supply.</p>
-<p><strong>Mozzarella share: 33.0%; Cheddar share: 27.5%</strong> — cheddar's share is rising within the mix, consistent with pricing incentives favouring the benchmark commodity.</p>
-<p><strong>Price-Production Divergence</strong></p>
-<p>Cheddar production is above YoY while price is -12.6% YoY — a bearish divergence on the surface. However, ERS data through May 2026 shows American cheese in a <strong>SUPPLY-CONSTRAINED DRAW</strong>: production fell 13.4M lb YoY in May while exports rose only 1.3M lb YoY; the production decline is the dominant driver of stocks falling 2.2% YoY. The June rebound to +0.9% YoY may signal stabilisation, but the trailing draw pattern remains in place.</p>
-<p>American cheese: 53.9 domestic days-of-supply versus 55.3 five-year average — modestly below seasonal. Other cheese (May 2026): stocks essentially flat at +0.7% YoY — <strong>NO STANDARD PATTERN</strong> (below 1.5% materiality threshold).</p>
-<p>👉 <strong>Strategic Observation:</strong> US cheddar at $3.42/kg is $0.40/kg below EU at $3.82/kg. With American cheese stocks below year-ago in a SUPPLY-CONSTRAINED DRAW, there is no excess inventory overhang. USDA's Q4 2026 forecast of $1.65/lb implies market support in H2 2026 — buyers with forward cover needs may find current prices attractive relative to the forecast trajectory.</p>
+<p>CME cheddar at $1.5620/lb spot this week (-2.7% WoW) pulled back from the August 10 high of $1.6350/lb; NDPSR weighted average of $1.6243/lb confirms trade clearing at firmer levels than spot implies. The 13-week trend is UP; at 90% of its 52-week high, cheddar remains historically elevated. EU cheddar at $3.90/kg ($1.77/lb) sustains export economics for US-origin cheese.</p>
+<p>GDT cheddar at $3,744/MT has recovered modestly from June lows but remains in a declining trend, suggesting global buyers are more cautious on forward price than spot implies.</p>
+<p><strong>State-level signals:</strong><br />
+- <strong>California</strong> (-0.8% volume, 17.3% share, -0.53pp): Primary US state for NFDM and mozzarella. Incremental West Coast milk appears to be routing toward cheese vats rather than NFDM dryers — consistent with cheese's firmer relative value. This limits NFDM supply relief from the largest powder-producing state.<br />
+- <strong>Wisconsin</strong> (+2.6% volume, 14.2% share, +0.05pp): Dominant US cheddar state. Expanding output sustains the CME-vs-EU price gap ($3.45 vs $3.90/kg) that keeps US cheddar competitive internationally.</p>
+<p>Cold storage cheese inventory gained ~5% since August 1 per USDA commentary, consistent with this week's modest price softening. Export interest persists but premium domestic pricing creates friction.</p>
 <hr />
 <h2>WHEY &amp; PROTEIN STREAMS</h2>
-<div class="chart-card inline-chart"><div class="chart-title">Chart 3: Sweet Whey Powder &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="swp_chart_ib"></canvas></div></div>
-
-<div class="chart-card inline-chart"><div class="chart-title">Chart 4: WPC-35 &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpc35_chart_ib"></canvas></div></div>
-
-<div class="chart-card inline-chart"><div class="chart-title">Chart 5: WPC-80 &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpc80_chart_ib"></canvas></div></div>
-
-<div class="chart-card inline-chart"><div class="chart-title">Chart 6: WPI &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="wpi_chart_ib"></canvas></div></div>
-
-<div class="chart-card inline-chart"><div class="chart-title">Chart 7: Lactose &mdash; Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="lactose_chart_ib"></canvas></div></div>
-
-<p>Dry whey production rose 7.3% YoY in June to 36.7 thousand MT (80.9M lb), running 4.5% above seasonal norms. WPC-80 grew 4.7% YoY to 15.2 thousand MT (33.5M lb), 18.8% above seasonal norm — the strongest positive seasonal deviation in the whey complex. WPI climbed 8.8% YoY to 8.9 thousand MT (19.6M lb), 38.7% above seasonal norm. WPC-35 fell 30.7% YoY to 4.0 thousand MT (8.7M lb), 31.8% below seasonal norm — the lowest-value fraction is structurally declining.</p>
-<p><strong>Hidden Metric — Protein Capture Rate:</strong> 43.3% in June (WPC-35 + WPC-80 + WPI as share of dry whey stream), down from 44.2% three months prior. The faster growth of the dry whey base (+7.3% YoY) relative to protein-grade upgrades is diluting the capture rate even as absolute WPC-80 and WPI volumes grow. Processors are producing more protein, but the whey stream is growing faster than the upgrading infrastructure.</p>
-<p><strong>Hidden Metric — WPC Upgrading Ratio:</strong> WPC-80 share of total WPC held in a narrow band of 0.794–0.808 over six months, with June at 0.794 — near the lower end. The structural shift from WPC-35 toward WPC-80 is not accelerating; WPC-35 is shrinking faster than WPC-80 is growing, making ratio maintenance partly mechanical. Lactose production fell 11.5% YoY in June while WPC-80 rose 4.7% YoY — consistent with processors prioritising protein value over carbohydrate by-products.</p>
-<p><strong>Inventory &amp; Pattern</strong></p>
-<p>Dry whey stocks: 65,005 thousand lb (29.5 thousand MT), up 3.1% MoM and 13.5% YoY. Export share is 75.2% (ERS, May 2026); total-util days-of-supply at 24.3 days versus 5-year average of 28.3 days — supply is tighter than seasonal norms despite rising production. Pattern (dry whey, May 2026): <strong>NO STANDARD PATTERN</strong> — ending stocks flat at +0.9% YoY, below materiality threshold, with production rising and exports surging.</p>
-<p>WPC pattern (May 2026): <strong>EXPORT-OFFSET DRAW</strong> — ending stocks fell 19.5% YoY; exports rose 10.7% YoY while domestic disappearance fell 5.6% YoY. WPC-35 stocks: 5.1 thousand MT (11.2M lb), -57.9% YoY, -56.8% below seasonal — sharpest YoY inventory decline in the dataset. WPC-80 stocks: 14.4 thousand MT (31.8M lb), -1.1% YoY, -20.3% below seasonal, -7.7% MoM. WPI: 7.7 thousand MT (16.9M lb), +10.5% YoY, -2.8% below seasonal — modest build. Combined WPC total-util days-of-supply: 30.1 days versus 5-year average of 47.5 days — 37% below seasonal norms.</p>
-<p>👉 <strong>Strategic Observation:</strong> WPC stocks are critically tight relative to history. With WPC 34% at its 12-month high and exports driving the draw, forward coverage on protein ingredients warrants priority. US dry whey at $1.53/kg remains the cheapest origin versus EU at $1.60/kg.</p>
+<p>WPC 80 regular trades $11.75–$12.75/lb; WPI in the upper $14s, with demand described as outpacing supply. WPC ending stocks for May 2026 were ~20% below year-ago against domestic use running ~8% higher — a structural drawdown. WPI production through May was +7.7% YoY, but demand growth appears faster. EU dry whey at its 52-week high (€167/100kg, +64% YoY; $1.95/kg) versus CME at $1.54/kg creates a meaningful origin differential for buyers sourcing SWP or whey derivatives.</p>
 <hr />
 <h2>BUTTER &amp; POWDER</h2>
-<div class="chart-card inline-chart"><div class="chart-title">Chart 2: Butter &amp; SMP Production &amp; YoY</div><div style="position:relative;height:220px;width:100%;"><canvas id="butter_chart_ib"></canvas></div></div>
+<p><strong>Butter:</strong> CME at $1.4510/lb ($3.20/kg) is 17.7% below year-ago and at 70% of its 52-week high; the downward trend is intact across all moving averages, and GDT butter has declined for five consecutive events.</p>
+<p><strong>NFDM/SMP:</strong> The +8.2% WoW CME spike to $1.7925/lb is a partial recovery within a broader softening trend; the 4-week average of $1.59/lb remains below the 13-week average of $1.80/lb. EU SMP at its 52-week high and GDT SMP recovering suggest the powder complex may be finding a floor. With cheese carrying a firmer price trend relative to NFDM, processor incentives favour cheese allocation over powder where milk routing is flexible — a factor that could limit NFDM supply recovery even as prices rise.</p>
+<hr />
+<h2>US SUPPLY — NATIONAL</h2>
+<div class="chart-card inline-chart"><h4>US Milk Production — YoY % Change</h4><div style="position:relative;height:400px;width:100%;"><canvas id="chart-prod-ib"></canvas></div></div>
 
-<p>Butter production in June rose 8.6% YoY to 94.4 thousand MT (208.2M lb), running 23.9% above seasonal norms — the largest positive seasonal deviation across all tracked products. Despite elevated output, butter cold storage sits at 150.8 thousand MT (332.1M lb), -6.6% YoY and -9.1% below seasonal norm, with total-util days-of-supply at 48.3 days versus the 5-year average of 64.0 days. Pattern (butter, May 2026): <strong>GENUINE DEMAND PULL</strong> — ending stocks fell 8.0% YoY while domestic disappearance rose 5.6% YoY, with production also up (+3.5% YoY). Demand absorption is the dominant driver keeping stocks below year-ago despite rising output.</p>
-<p>NFDM production in June rose 14.2% YoY to 74.8 thousand MT (164.9M lb), 3.1% above seasonal norms — a far smaller seasonal elevation than butter's, suggesting the production surge is more structurally supported by export demand. NFDM cold storage: 112.0 thousand MT (246.8M lb), -3.9% YoY, 16.2% below seasonal norm; total-util days-of-supply 37.8 days versus 5-year average of 41.8 days. Pattern (dry skim milk, May 2026): <strong>GENUINE DEMAND PULL</strong> — domestic disappearance rose 9.8% YoY with production modestly lower.</p>
-<p><strong>Hidden Metric — Butter:NFDM Production Ratio:</strong> Declined from 1.591 in January to 1.263 in June — a sustained shift in milk solids allocation away from fat toward protein. With butter returning $3.45/kg and NFDM $3.34/kg at CME spot, the current pricing differential does not alone explain the shift; rather, the -39.4% YoY butter price collapse versus NFDM's +33.6% YoY gain creates a strong forward-looking valorization incentive to route incremental solids toward powder, and processors appear to be acting on it.</p>
-<p>BMP production has been negative YoY for five of the past six months, down 1.2% YoY in June. BMP stocks: 10.4 thousand MT (23.0M lb), -16.5% YoY, -19.0% below seasonal — structurally tight.</p>
-<p>👉 <strong>Strategic Observation:</strong> US butter at $3.45/kg offers a $1.05/kg discount to West European butter ($4.50/kg) and a $2.08/kg discount to Oceania ($5.53/kg). The GENUINE DEMAND PULL pattern indicates domestic absorption is strong despite the price collapse — the market has moved further to the downside than USDA's Q3 2026 forecast of $1.67/lb anticipated. For NFDM, GENUINE DEMAND PULL with stocks 16.2% below seasonal and a +7.0% WoW CME price spike supports the view that US is a competitively priced and tightening origin.</p>
+<p>July 2026 US milk production: 9,138 thousand MT (20,145 M lb), +2.2% YoY — consistent with the May–July range of +2.1% to +3.0%. Days-adjusted YoY matches the raw figure (2.2%), confirming no month-length distortion.</p>
+<p>Herd expansion (+2.1pp) drives virtually all of the gain; yield per cow contributes only +0.1pp. At 2,075 lb/cow, yield sits 1.8% above the 12-month average of 2,039 lb — modestly above trend but not the compositional driver. Herd-led growth delivers proportional component composition rather than the elevated fat-test increments seen in yield-led cycles. May 2026 fat test averaged 4.31% and skim solids 9.14%, both above year-ago, reflecting seasonality and compositional management.</p>
+<p><strong>Hidden Metric — Seasonal Deviation:</strong> July output is +5.0% above the 5-year seasonal average — a reading that confirms current production is running well above historical norms for this month, not merely tracking a seasonal uptick. At this deviation level, sustained Q3 supply pressure on manufacturing volumes is well-supported regardless of near-term herd or yield fluctuations.</p>
+<p>USDA projects 2026 annual production at 236.6 billion lb from a herd of 9,660 thousand head.</p>
+<p>👉 <strong>Strategic Observation:</strong> US ingredient volume is ample but price dynamics are product-specific — not a uniform availability risk. Buyers sourcing against US origin face a market where cheddar remains historically firm, powder is recovering from a softening trend, and butter continues to weaken.</p>
 <hr />
-<h2>INVENTORY &amp; SUPPLY/DEMAND BALANCE</h2>
-<p>Summary of June 2026 cold storage positions (all patterns per ERS May 2026):</p>
-<table>
-<thead>
-<tr>
-<th>Product</th>
-<th>MT (000s)</th>
-<th>YoY</th>
-<th>vs. Seasonal</th>
-<th>Days-of-Supply</th>
-<th>5-yr Avg</th>
-<th>Pattern</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Total Cheese</td>
-<td>650.4</td>
-<td>-0.8%</td>
-<td>-2.0%</td>
-<td>53.9</td>
-<td>55.3</td>
-<td>SUPPLY-CONSTRAINED DRAW (Am.)</td>
-</tr>
-<tr>
-<td>Butter</td>
-<td>150.8</td>
-<td>-6.6%</td>
-<td>-9.1%</td>
-<td>48.3</td>
-<td>64.0</td>
-<td>GENUINE DEMAND PULL</td>
-</tr>
-<tr>
-<td>NFDM</td>
-<td>112.0</td>
-<td>-3.9%</td>
-<td>-16.2%</td>
-<td>37.8</td>
-<td>41.8</td>
-<td>GENUINE DEMAND PULL</td>
-</tr>
-<tr>
-<td>Dry Whey</td>
-<td>28.6</td>
-<td>+0.9%</td>
-<td>-8.9%</td>
-<td>24.3</td>
-<td>28.3</td>
-<td>NO STANDARD PATTERN</td>
-</tr>
-<tr>
-<td>WPC (combined)</td>
-<td>19.5</td>
-<td>-19.5%</td>
-<td>—</td>
-<td>30.1</td>
-<td>47.5</td>
-<td>EXPORT-OFFSET DRAW</td>
-</tr>
-<tr>
-<td>WPC-35</td>
-<td>5.1</td>
-<td>-57.9%</td>
-<td>-56.8%</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-</tr>
-<tr>
-<td>WPC-80</td>
-<td>14.4</td>
-<td>-1.1%</td>
-<td>-20.3%</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-</tr>
-<tr>
-<td>WPI</td>
-<td>7.7</td>
-<td>+10.5%</td>
-<td>-2.8%</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-</tr>
-<tr>
-<td>Lactose</td>
-<td>42.6</td>
-<td>-4.8%</td>
-<td>-29.2%</td>
-<td>—</td>
-<td>—</td>
-<td>NO STANDARD PATTERN</td>
-</tr>
-<tr>
-<td>BMP</td>
-<td>10.4</td>
-<td>-16.5%</td>
-<td>-19.0%</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-<p>Lactose: export share 94.5% (ERS May 2026) — domestic disappearance is a non-informative residual; production and exports describe the full picture. USDA projects milkfat ending stocks tightening from 13.9B lb (Q3) to 12.4B lb (Q4 2026); skim-solids stocks declining from 9.2B lb to 9.0B lb — both consistent with ongoing GENUINE DEMAND PULL.</p>
+<h2>US SUPPLY — CULLING &amp; HERD TRAJECTORY</h2>
+<p>July 2026 dairy cow slaughter: 228 thousand head, +0.8% YoY — the smallest YoY increase since February. Culling velocity has risen (May: 6.18K/day → June: 6.94K/day → July: 7.34K/day), but the culling rate of 2.34% against a historical average of 2.62% confirms the herd is managed for retention. The dairy share of total culling fell from 60.5% in February to 57.4% in July, reflecting beef-market absorption of incremental slaughter flow.</p>
+<p><strong>Hidden Metric — Culling-to-Replacement Ratio:</strong> Annualised dairy culling of ~2,510 thousand head against July 1 replacement heifer inventory of 3,600 thousand head yields a ratio of <strong>0.697</strong> — replacement supply exceeds culling by ~43%, a clear expansion signal. USDA projects the dairy herd at 9,675 thousand head (Q3 2026), 9,685 thousand head (Q4), and 9,695 thousand head for 2027 (revised up 45,000 head vs. the December 2024 forecast — a long-interval comparison). Cull cow prices forecast at $170/cwt (Q3) and $160/cwt (Q4) provide a modest ongoing incentive for selective rather than wholesale culling.</p>
+<p>👉 <strong>Strategic Observation:</strong> The 0.697 ratio and USDA's upward 2027 herd revision reinforce US origin availability as a durable baseline, not a short-term surplus.</p>
 <hr />
-<h2>GLOBAL SUPPLY PRESSURE</h2>
-<p>US milk production: +2.3% YoY in June — bearish, adding solids to the system. EU butter pricing: $4.73/kg versus US $3.45/kg — EU fat markets remain structurally tighter than US despite both markets running below year-ago absolute levels. EU SMP: $3.24/kg, +26.9% YoY — European powder tightness is real, narrowing the US-EU NFDM arbitrage to $0.10/kg.</p>
-<p>Assessment: <strong>MIXED SIGNALS.</strong> US supply expansion is bearish for most commodities, but EU pricing confirms that global oversupply is not uniform — US is the site of relative excess in fat; powder markets are tight globally. The EU-US SMP/NFDM spread has compressed to near-parity, reducing origin arbitrage that was more pronounced earlier in 2026.</p>
+<h2>US SUPPLY — STATE LEVEL</h2>
+<p>California (17.3% share, -0.53pp) posted the sharpest share contraction of any state. Kansas (+15.4%, +0.28pp), Texas (+4.4%, +0.16pp), and South Dakota (+6.8%, +0.11pp) are the fastest-gaining states.</p>
+<p><strong>Hidden Metric — Regional Share Shift:</strong> The Midwest has gained 2.0pp of national share since January 2019 (now 38.2%); the West has lost 1.5pp (now 30.1%) — a structural rebalancing toward Central states with lower freight costs to Midwest processing hubs. The top five states now account for 56.9% of US production (up from 55.4% in 2019), with concentration rising gradually.</p>
+<p>👉 <strong>Strategic Observation:</strong> The West's declining share redistributes incremental US milk toward states less proximate to West Coast export terminals, modestly increasing the cost or logistical complexity of routing US ingredients to Pacific-facing destinations.</p>
 <hr />
-<h2>SUPPLY CONTEXT</h2>
-<p>US milk production has run above year-ago for three consecutive months: +2.7% April, +2.1% May, +2.3% June 2026. Dairy cow culling in June reached 208,000 head — 10.2% above year-ago — but remains below 2024 levels; herd retention is the operative dynamic. Kansas, Wisconsin, Texas, and Idaho account for the largest YoY herd additions.</p>
+<h2>STATE-LEVEL SIGNALS FOR BUYERS</h2>
+<p>👉 <strong>California</strong> (-0.8% volume, 17.3%): NFDM supply relief from the largest powder-producing state is not materialising. Buyers relying on US West Coast NFDM origin should monitor California's trajectory through Q4.</p>
+<p>👉 <strong>Wisconsin</strong> (+2.6% volume, 14.2%): Expanding output sustains the US-vs-EU cheddar price gap, keeping US-origin cheddar competitive for international buyers.</p>
+<p>👉 <strong>Kansas</strong> (+15.4%) <strong>and Texas</strong> (+4.4%): Rapid expansion in large-scale Central operations reinforces Midwest powder and cheese processing throughput — relevant for buyers sourcing WPC and cheddar from US Central-region plants.</p>
+<hr />
+<h2>NEW ZEALAND PRODUCTION</h2>
+<p>NZ July 2026 milksolids: 30,346 thousand kg MS, +7.9% YoY — the largest monthly percentage gain in this dataset. The 2025/26 season closed at 2,030,295 thousand kg MS, +4.5% above the 2024/25 actual of 1,943,508 thousand kg MS — a final figure, not a projection.</p>
+<p><strong>Hidden Metric — Seasonal Deviation:</strong> July sits 14.6% above the 5-year seasonal average, confirming structural outperformance through season-end, not only at peak.</p>
+<p><strong>Hidden Metric — Milksolids Quality Ratio:</strong> kg MS per tonne of milk declined through the tail of season (May: 106.3 → June: 92.7 → July: 90.6) — normal seasonal concentration decline.</p>
+<p>GDT WMP at $3,591/MT (August 18) recovered from a June trough, consistent with markets having largely absorbed the ~87,000 thousand kg MS of incremental NZ volume distributed across global powder and WMP markets during the season.</p>
+<p>👉 <strong>Strategic Observation:</strong> The 2025/26 NZ surplus is now fully delivered. The 2026/27 season outlook is the next material variable for powder market direction.</p>
+<hr />
+<h2>NZ SUPPLY OUTLOOK</h2>
+<p>The August and September anchor months required for a 2026/27 season forecast are not yet both available. No season total forecast can be produced at this stage. September data publishes approximately 20 October; the full season forecast will be available from the October report.</p>
 <hr />
 <h2>FX CONTEXT</h2>
-<p>EUR/USD at 1.1535, at 97% of the 52-week high, up 0.7% WoW. At current rates, EC SMP at €2.81/kg = $3.24/kg, $0.10/kg below US NFDM. A +0.05 EUR/USD move adds $0.14/kg to EC-sourced NFDM, potentially eliminating the European price advantage. The $1.28/kg US-EU butter spread absorbs the full FX sensitivity range without changing the origin ranking.</p>
+<p>EUR/USD at 1.1669 (August 26) is near the top of its 52-week range (1.13–1.19), +0.6% WoW. At this rate, a €0.05/EUR move adds ~$0.15/kg to EC-sourced SMP and ~$0.20/kg to EC butter in USD terms. With EUR elevated relative to its recent range, EU-origin products are more expensive in USD than at prior-year EUR/USD lows, reinforcing CME's competitive position in butter and cheddar for USD-based buyers.</p>
 <hr />
 <h2>OUTLOOK &amp; WATCH ITEMS</h2>
 <ol>
 <li>
-<p><strong>USDA NASS Milk Production (mid-August):</strong> Key threshold: YoY growth above +2.5% adds further bearish pressure to cheese and butter already running well below USDA Q3 forecasts; deceleration toward +1.5% would reduce that pressure.</p>
+<p><strong>USDA NASS August Milk Production Report (~mid-September):</strong> Any upside surprise above +2.5% YoY would confirm structural rather than seasonal surplus — with direct implications for Class III and NFDM pricing into Q4.</p>
 </li>
 <li>
-<p><strong>NFDM/SMP Weekly NDPSR (August):</strong> CME spot rebounded +7.0% in one week to $1.57/lb — now only $0.04/lb below USDA's Q3 forecast of $1.61/lb. Watch whether NDPSR weekly averages follow CME upward; a persistent CME-NDPSR gap exceeding $0.05/lb would signal spot activity is not representative of broader transactions.</p>
+<p><strong>NZ September Milksolids Data (~20 October):</strong> Completes the 2026/27 season anchor. The YoY comparison will determine whether Oceania adds bearish volume pressure to global WMP and SMP markets in Q1 2027 — the key swing factor for buyers with December–February coverage gaps.</p>
 </li>
 <li>
-<p><strong>WPC Inventory Release (monthly USDA Dairy Products):</strong> Combined WPC stocks at 37% below the 5-year seasonal average; the June and July releases will determine whether the EXPORT-OFFSET DRAW is accelerating or stabilising. WPC 34% at its 12-month high prices in continued tightness — any stock build in WPC-80 or WPC-35 would be a material downside price surprise.</p>
+<p><strong>CME NFDM direction through September:</strong> If NFDM fails to sustain above $1.70/lb, it signals the +8.2% spike was technical rather than demand-driven — relevant for buyers evaluating US versus EU SMP sourcing at current spreads. USDA's 2026 annual NFDM forecast of $1.615/lb implies the current level is above the forecast central case.</p>
 </li>
 </ol>
+<p><strong>USDA Supply Outlook:</strong> US milk production projected at 59.1 billion lb (Q3), 58.7 billion lb (Q4), and 236.6 billion lb full-year 2026; 2027 annual at 238.1 billion lb from a herd of 9,695 thousand head. Steady expansion through the forecast horizon — US ingredient availability remains robust.</p>
+<hr />
   </div>
 
   <footer class="report-footer">
@@ -670,146 +411,6 @@ tr:nth-child(even) { background-color: #f9f7f3; }
 
   <script>
 
-const dpDataCp       = {"cheese": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"cheddar": {"production": [351866, 316595, 340182, 330126, 346408, 338068], "yoy": [6.79, 2.84, -2.5, -3.43, -2.35, 0.95]}, "mozzarella": {"production": [431117, 395689, 421688, 434025, 441599, 405745], "yoy": [4.22, 3.69, 0.56, 1.88, 6.21, -2.43]}, "total_cheese": {"production": [1275690, 1164121, 1262843, 1268321, 1283363, 1231236], "yoy": [4.52, 3.72, 1.56, 1.82, 2.05, 1.08]}}, "primary": "total_cheese", "inventory": {"total_cheese": [1382373.0, 1387852.0, 1405285.0, 1410738.0, 1416889.0, 1433068.0]}}, "butter": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"butter": {"production": [240890, 222399, 228497, 224282, 224272, 208178], "yoy": [10.3, 10.22, -0.15, 4.52, 3.49, 8.55]}, "smp": {"production": [47134, 27656, 37387, 35540, 29462, 28669], "yoy": [36.57, -10.09, 10.06, 0.19, -39.52, -46.81]}}, "primary": "butter", "inventory": {"butter": [226763.0, 256257.0, 289941.0, 307890.0, 335341.0, 332130.0]}}, "swp": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"dry_whey": {"production": [77623, 67323, 78657, 76874, 82184, 80898], "yoy": [4.25, 6.72, 3.56, 7.81, 11.69, 7.26]}}, "primary": "dry_whey", "inventory": {"dry_whey": [62575.0, 60133.0, 63998.0, 60857.0, 63059.0, 65005.0]}}, "wpc_35": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"wpc_35": {"production": [8288, 7886, 7995, 8771, 9575, 8712], "yoy": [-17.86, -5.43, -18.82, -26.61, -6.82, -30.66]}}, "primary": "wpc_35", "inventory": {"wpc_35": [15622.0, 15174.0, 15113.0, 14799.0, 12741.0, 11186.0]}}, "wpc_80": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"wpc_80": {"production": [32076, 30345, 33562, 31942, 34772, 33484], "yoy": [8.72, 3.89, -1.87, 0.89, 8.47, 4.72]}}, "primary": "wpc_80", "inventory": {"wpc_80": [31185.0, 30044.0, 29514.0, 31198.0, 34433.0, 31797.0]}}, "wpi": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"wpi": {"production": [19063, 17563, 20720, 17525, 17192, 19564], "yoy": [12.67, 10.81, 11.24, 4.5, -2.97, 8.76]}}, "primary": "wpi", "inventory": {"wpi": [16737.0, 15544.0, 16340.0, 18954.0, 18754.0, 16893.0]}}, "lactose": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"lactose": {"production": [95920, 83823, 92788, 92832, 97972, 86719], "yoy": [3.04, -1.62, -5.78, -2.38, -1.02, -11.48]}}, "primary": "lactose", "inventory": {"lactose": [98521.0, 97830.0, 97739.0, 98699.0, 104414.0, 93852.0]}}};
-const dpDataIb       = {"cheese": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"cheddar": {"production": [159603.9, 143605.2, 154304.1, 149742.8, 157128.2, 153345.2], "yoy": [6.79, 2.84, -2.5, -3.43, -2.35, 0.95]}, "mozzarella": {"production": [195551.6, 179481.7, 191274.7, 196870.7, 200306.2, 184043.1], "yoy": [4.22, 3.69, 0.56, 1.88, 6.21, -2.43]}, "total_cheese": {"production": [578643.9, 528037.0, 572816.6, 575301.4, 582124.4, 558479.9], "yoy": [4.52, 3.72, 1.56, 1.82, 2.05, 1.08]}}, "primary": "total_cheese", "inventory": {"total_cheese": [627034.6, 629519.8, 637427.3, 639900.8, 642690.8, 650029.5]}}, "butter": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"butter": {"production": [109266.0, 100878.6, 103644.6, 101732.7, 101728.2, 94428.1], "yoy": [10.3, 10.22, -0.15, 4.52, 3.49, 8.55]}, "smp": {"production": [21379.6, 12544.6, 16958.5, 16120.7, 13363.8, 13004.1], "yoy": [36.57, -10.09, 10.06, 0.19, -39.52, -46.81]}}, "primary": "butter", "inventory": {"butter": [102858.1, 116236.4, 131515.2, 139656.7, 152108.3, 150651.8]}}, "swp": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"dry_whey": {"production": [35209.2, 30537.2, 35678.3, 34869.5, 37278.1, 36694.8], "yoy": [4.25, 6.72, 3.56, 7.81, 11.69, 7.26]}}, "primary": "dry_whey", "inventory": {"dry_whey": [28383.6, 27275.9, 29029.0, 27604.3, 28603.1, 29485.8]}}, "wpc_35": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"wpc_35": {"production": [3759.4, 3577.0, 3626.5, 3978.5, 4343.2, 3951.7], "yoy": [-17.86, -5.43, -18.82, -26.61, -6.82, -30.66]}}, "primary": "wpc_35", "inventory": {"wpc_35": [7086.0, 6882.8, 6855.1, 6712.7, 5779.2, 5073.9]}}, "wpc_80": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"wpc_80": {"production": [14549.4, 13764.3, 15223.5, 14488.7, 15772.3, 15188.1], "yoy": [8.72, 3.89, -1.87, 0.89, 8.47, 4.72]}}, "primary": "wpc_80", "inventory": {"wpc_80": [14145.3, 13627.7, 13387.3, 14151.2, 15618.6, 14422.9]}}, "wpi": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"wpi": {"production": [8646.8, 7966.5, 9398.4, 7949.2, 7798.2, 8874.1], "yoy": [12.67, 10.81, 11.24, 4.5, -2.97, 8.76]}}, "primary": "wpi", "inventory": {"wpi": [7591.8, 7050.6, 7411.7, 8597.4, 8506.7, 7662.5]}}, "lactose": {"dates": ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"], "products": {"lactose": {"production": [43508.6, 38021.5, 42088.0, 42107.9, 44439.4, 39335.1], "yoy": [3.04, -1.62, -5.78, -2.38, -1.02, -11.48]}}, "primary": "lactose", "inventory": {"lactose": [44688.4, 44375.0, 44333.7, 44769.2, 47361.5, 42570.6]}}};
-const productColors  = {"total_cheese": "#07065E", "cheddar": "#BD9050", "mozzarella": "#888888", "butter": "#07065E", "smp": "#888888", "dry_whey": "#07065E", "wpc_35": "#07065E", "wpc_80": "#BD9050", "wpi": "#888888", "lactose": "#07065E"};
-const canvasToGroup  = {"cheese_chart": "cheese", "butter_chart": "butter", "swp_chart": "swp", "wpc35_chart": "wpc_35", "wpc80_chart": "wpc_80", "wpi_chart": "wpi", "lactose_chart": "lactose"};
-const personaRendered = {'cheese-producer': false, 'intl-buyer': false};
-
-function fmt(n) { return n != null ? n.toLocaleString() : '—'; }
-
-const invColors = {
-  'total_cheese': 'rgba(7,6,94,0.15)',
-  'cheddar':      'rgba(189,144,80,0.18)',
-  'mozzarella':   'rgba(136,136,136,0.18)',
-  'butter':       'rgba(7,6,94,0.15)',
-  'smp':          'rgba(136,136,136,0.18)',
-  'dry_whey':     'rgba(7,6,94,0.15)',
-  'wpc_35':       'rgba(7,6,94,0.15)',
-  'wpc_80':       'rgba(189,144,80,0.18)',
-  'wpi':          'rgba(136,136,136,0.18)',
-  'lactose':      'rgba(7,6,94,0.15)',
-  'bmp':          'rgba(136,136,136,0.18)',
-};
-const invBorder = {
-  'total_cheese': 'rgba(7,6,94,0.45)',
-  'cheddar':      'rgba(189,144,80,0.55)',
-  'mozzarella':   'rgba(136,136,136,0.5)',
-  'butter':       'rgba(7,6,94,0.45)',
-  'smp':          'rgba(136,136,136,0.5)',
-  'dry_whey':     'rgba(7,6,94,0.45)',
-  'wpc_35':       'rgba(7,6,94,0.45)',
-  'wpc_80':       'rgba(189,144,80,0.55)',
-  'wpi':          'rgba(136,136,136,0.5)',
-  'lactose':      'rgba(7,6,94,0.45)',
-  'bmp':          'rgba(136,136,136,0.5)',
-};
-
-function createDpChart(canvasId, groupData, yAxisLabel) {
-  const canvas = document.getElementById(canvasId);
-  if (!canvas || !groupData) return;
-  const ctx = canvas.getContext('2d');
-  const label = yAxisLabel || 'Thousand lb';
-  const unitSuffix = label.includes('MT') ? 'thou MT' : 'thou lb';
-
-  const datasets = [];
-
-  // Inventory bars (cold storage, behind production lines)
-  if (groupData.inventory) {
-    for (const [prod, values] of Object.entries(groupData.inventory)) {
-      datasets.push({
-        type: 'bar',
-        label: prod.replace(/_/g, ' ') + ' stocks',
-        data: values,
-        backgroundColor: invColors[prod] || 'rgba(189,144,80,0.18)',
-        borderColor:     invBorder[prod] || 'rgba(189,144,80,0.5)',
-        borderWidth: 1,
-        yAxisID: 'y',
-        order: 3,
-      });
-    }
-  }
-
-  // Production lines (one per product, drawn on top)
-  for (const [prod, pdata] of Object.entries(groupData.products)) {
-    datasets.push({
-      type: 'line',
-      label: prod.replace(/_/g, ' '),
-      data: pdata.production,
-      borderColor: productColors[prod] || '#07065E',
-      backgroundColor: 'transparent',
-      borderWidth: 2,
-      pointRadius: 3,
-      tension: 0.2,
-      yAxisID: 'y',
-      order: 2,
-    });
-  }
-
-  // YoY dashed line (primary product only)
-  const primaryProd = groupData.primary;
-  const primaryData = groupData.products[primaryProd];
-  if (primaryData) {
-    datasets.push({
-      type: 'line',
-      label: 'YoY %',
-      data: primaryData.yoy,
-      borderColor: '#BD9050',
-      backgroundColor: 'transparent',
-      borderWidth: 2,
-      borderDash: [6, 4],
-      pointRadius: 3,
-      tension: 0.2,
-      yAxisID: 'y1',
-      order: 1,
-    });
-  }
-
-  new Chart(ctx, {
-    type: 'bar',
-    data: { labels: groupData.dates, datasets },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 } } },
-        tooltip: {
-          callbacks: {
-            label: ctx => {
-              if (ctx.dataset.yAxisID === 'y1') return 'YoY: ' + (ctx.raw != null ? ctx.raw.toFixed(1) : '—') + '%';
-              return ctx.dataset.label + ': ' + fmt(ctx.raw) + ' ' + unitSuffix;
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          type: 'linear', display: true, position: 'left',
-          title: { display: true, text: label, font: { family: 'Montserrat', size: 11 } },
-          ticks: { font: { family: 'Montserrat', size: 10 } },
-        },
-        y1: {
-          type: 'linear', display: true, position: 'right',
-          title: { display: true, text: 'YoY %', font: { family: 'Montserrat', size: 11 } },
-          grid: { drawOnChartArea: false },
-          ticks: { font: { family: 'Montserrat', size: 10 }, callback: v => v + '%' },
-        }
-      }
-    }
-  });
-}
-
-function renderInlineCharts(personaId) {
-  const isIb  = personaId === 'intl-buyer';
-  const suffix = isIb ? '_ib' : '_cp';
-  const data   = isIb ? dpDataIb : dpDataCp;
-  const yLabel = isIb ? 'Thousand MT' : 'Thousand lb';
-  for (const [baseId, groupName] of Object.entries(canvasToGroup)) {
-    createDpChart(baseId + suffix, data[groupName] || null, yLabel);
-  }
-}
-
 function showPersona(personaId, btn) {
   document.querySelectorAll('.persona-content').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
@@ -818,17 +419,168 @@ function showPersona(personaId, btn) {
   btn.classList.add('active');
   const editionEl = document.getElementById('edition-' + personaId);
   if (editionEl) editionEl.classList.add('active');
-  if (!personaRendered[personaId]) {
-    renderInlineCharts(personaId);
-    personaRendered[personaId] = true;
+  if (typeof _switchCmeData === 'function') {
+    _switchCmeData(personaId === 'intl-buyer' ? 'spot' : 'ndpsr');
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderInlineCharts('cheese-producer');
-  personaRendered['cheese-producer'] = true;
-});
+window.addEventListener('load', function() {
 
+const cmeDataSets = {
+  ndpsr: { labels: ["May-18", "May-25", "Jun-01", "Jun-08", "Jun-15", "Jun-22", "Jun-29", "Jul-06", "Jul-13", "Jul-20", "Aug-03", "Aug-10", "Aug-17"], butter: [1.5825, 1.5917, 1.6053, 1.6637, 1.6381, 1.5655, 1.5808, 1.659, 1.6439, 1.5986, 1.5048, 1.4849, 1.4537], cheddar: [1.6664, 1.6451, 1.6151, 1.5806, 1.5381, 1.53, 1.5154, 1.4961, 1.4921, 1.5211, 1.6095, 1.635, 1.6243], nfdm: [2.1256, 2.1173, 1.9654, 1.9682, 1.9214, 1.8439, 1.7912, 1.7059, 1.6432, 1.6283, 1.5428, 1.58, 1.6221] },
+  spot:  { labels: ["Jul-03", "Jul-10", "Jul-17", "Jul-24", "Jul-31", "Aug-07", "Aug-14", "Aug-21"],  butter: [1.6788, 1.65, 1.6085, 1.541, 1.447, 1.503, 1.4755, 1.451],  cheddar: [1.4288, 1.515, 1.6055, 1.6475, 1.56, 1.546, 1.605, 1.562],  nfdm: [1.5919, 1.516, 1.5045, 1.4185, 1.4655, 1.5675, 1.657, 1.7925]  },
+};
+const cmeTitles = { ndpsr: "CME NDPSR Prices (NDPSR Weighted Avg, USD/lb)", spot: "CME Spot Prices (USD/lb)" };
+let cmeUnit = 'lb';
+let cmeActiveKey = 'ndpsr';
+const cmeCharts = {};  // keyed by suffix: 'cp', 'ib'
+
+function _cmeRaw(key) {
+  const ds = cmeDataSets[key];
+  return { butter: ds.butter, cheddar_block: ds.cheddar, nfdm: ds.nfdm };
+}
+
+function setCmeUnit(unit, btn) {
+  cmeUnit = unit;
+  // Sync all unit-btn active states
+  document.querySelectorAll('.unit-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim() === (unit === 'lb' ? 'USD/lb' : 'USD/kg'));
+  });
+  const raw = _cmeRaw(cmeActiveKey);
+  const keys = ['butter', 'cheddar_block', 'nfdm'];
+  const yMin = _cmeYMin(raw, unit);
+  for (const chart of Object.values(cmeCharts)) {
+    chart.data.datasets.forEach((ds, i) => {
+      ds.data = (raw[keys[i]] || []).map(v => unit === 'kg' ? +(v * 2.20462).toFixed(4) : v);
+    });
+    chart.options.scales.y.min = yMin;
+    chart.options.scales.y.title = { display: true, text: unit === 'kg' ? 'USD/kg' : 'USD/lb', font: { family: 'Montserrat', size: 11 } };
+    chart.update();
+  }
+}
+
+function _cmeYMin(raw, unit) {
+  // Floor = 10% below the lowest value across all three products, rounded down
+  // to 2 decimal places. Keeps the price band visible without dead space.
+  const all = ['butter', 'cheddar_block', 'nfdm']
+    .flatMap(k => (raw[k] || []).map(v => unit === 'kg' ? v * 2.20462 : v))
+    .filter(v => isFinite(v));
+  if (!all.length) return undefined;
+  const lo = Math.min(...all);
+  return Math.floor((lo * 0.90) * 100) / 100;
+}
+
+function _switchCmeData(key) {
+  cmeActiveKey = key;
+  const ds = cmeDataSets[key];
+  const raw = _cmeRaw(key);
+  const keys = ['butter', 'cheddar_block', 'nfdm'];
+  const yMin = _cmeYMin(raw, cmeUnit);
+  for (const [suffix, chart] of Object.entries(cmeCharts)) {
+    chart.data.labels = ds.labels;
+    chart.data.datasets.forEach((dataset, i) => {
+      dataset.data = (raw[keys[i]] || []).map(v => cmeUnit === 'kg' ? +(v * 2.20462).toFixed(4) : v);
+    });
+    chart.options.scales.y.min = yMin;
+    chart.update();
+    const titleEl = document.getElementById('cme-chart-title-' + suffix);
+    if (titleEl) titleEl.textContent = cmeTitles[key];
+  }
+}
+
+function _initCmeChart(canvasId, suffix) {
+  const el = document.getElementById(canvasId);
+  if (!el) return;
+  const ds = cmeDataSets['ndpsr'];
+  const raw0 = _cmeRaw('ndpsr');
+  const yMin = _cmeYMin(raw0, 'lb');
+  cmeCharts[suffix] = new Chart(el.getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: ds.labels,
+      datasets: [
+        { label: 'Butter',        data: ds.butter,  borderColor: '#BD9050', backgroundColor: '#BD9050', pointBackgroundColor: '#BD9050', borderWidth: 2, tension: 0.2, pointRadius: 3 },
+        { label: 'Cheddar Block', data: ds.cheddar, borderColor: '#07065E', backgroundColor: '#07065E', pointBackgroundColor: '#07065E', borderWidth: 2, tension: 0.2, pointRadius: 3 },
+        { label: 'NFDM',          data: ds.nfdm,    borderColor: '#888888', backgroundColor: '#888888', pointBackgroundColor: '#888888', borderWidth: 2, tension: 0.2, pointRadius: 3 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 } } },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': $' + ctx.parsed.y.toFixed(4) + (cmeUnit === 'kg' ? '/kg' : '/lb') } }
+      },
+      scales: {
+        y: { min: yMin, title: { display: true, text: 'USD/lb', font: { family: 'Montserrat', size: 11 } }, ticks: { font: { family: 'Montserrat', size: 10 } } },
+        x: { ticks: { font: { family: 'Montserrat', size: 10 } } }
+      }
+    }
+  });
+}
+// Expose to global scope so onclick handlers and showPersona() can call them.
+// (All CME state is declared inside window.addEventListener, so functions
+// defined here are local to that callback — not reachable from inline HTML.)
+window.setCmeUnit = setCmeUnit;
+window._switchCmeData = _switchCmeData;
+_initCmeChart('chart-cme-cp', 'cp');
+_initCmeChart('chart-cme-ib', 'ib');
+
+
+function _initProdChart(canvasId) {
+  const el = document.getElementById(canvasId);
+  if (!el) return;
+  new Chart(el.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ["Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26", "Jul-26"],
+      datasets: [{ label: 'YoY %', data: [2.91, 2.71, 2.72, 2.15, 2.99, 2.23], backgroundColor: ["#2e7d32", "#2e7d32", "#2e7d32", "#2e7d32", "#2e7d32", "#2e7d32"], borderRadius: 3 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ctx.parsed.y.toFixed(2) + '%' } }
+      },
+      scales: {
+        y: {
+          ticks: { font: { family: 'Montserrat', size: 10 }, callback: v => v + '%' },
+          grid: { color: ctx => ctx.tick.value === 0 ? '#444' : '#e0e0e0', lineWidth: ctx => ctx.tick.value === 0 ? 2 : 1 }
+        },
+        x: { ticks: { font: { family: 'Montserrat', size: 10 } } }
+      }
+    }
+  });
+}
+_initProdChart('chart-prod-cp');
+_initProdChart('chart-prod-ib');
+
+
+function _initFxChart(canvasId) {
+  const el = document.getElementById(canvasId);
+  if (!el) return;
+  new Chart(el.getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: ["Jun-24", "Jun-25", "Jul-02", "Jul-03", "Jul-13", "Jul-21", "Jul-24", "Jul-31", "Aug-13", "Aug-14", "Aug-17", "Aug-19", "Aug-26"],
+      datasets: [{ label: 'EUR/USD', data: [1.134, 1.1342, 1.1399, 1.1448, 1.1424, 1.1418, 1.1377, 1.1485, 1.1534, 1.1567, 1.1593, 1.1605, 1.1669], borderColor: '#BD9050', backgroundColor: 'rgba(189,144,80,0.08)', pointBackgroundColor: '#BD9050', borderWidth: 2, tension: 0.2, pointRadius: 3, fill: true }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => 'EUR/USD: ' + ctx.parsed.y.toFixed(4) } }
+      },
+      scales: {
+        y: { ticks: { font: { family: 'Montserrat', size: 10 }, callback: v => v.toFixed(4) } },
+        x: { ticks: { font: { family: 'Montserrat', size: 10 } } }
+      }
+    }
+  });
+}
+_initFxChart('chart-fx-cp');
+_initFxChart('chart-fx-ib');
+
+});
 </script>
 
 </body>
